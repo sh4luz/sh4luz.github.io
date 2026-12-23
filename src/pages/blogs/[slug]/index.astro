@@ -1,0 +1,221 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import RelatedPosts from '../../../components/RelatedPosts.astro';
+import { getRelatedPosts } from '../../../lib/related';
+import { SITE } from '../../../config/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, allPosts: posts },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  allPosts: CollectionEntry<'blog'>[];
+}
+
+const { post, allPosts } = Astro.props;
+const { Content, headings } = await render(post);
+const relatedPosts = getRelatedPosts(post.id, allPosts, 3);
+
+const shareUrl = `${SITE.url}/blogs/${post.id}`;
+const fallbackKeywords = post.data.title
+  .replace(/[^a-zA-Z0-9 ]/g, '')
+  .split(/\s+/)
+  .filter((w) => w.length > 2)
+  .join(', ');
+const keywords = post.data.keywords || fallbackKeywords;
+const ogImage = post.data.coverImage
+  ? new URL(post.data.coverImage, SITE.url).href
+  : SITE.ogImage;
+
+const publishedLabel = post.data.date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${post.data.title} - ${SITE.title}`}
+  description={post.data.description || SITE.description}
+  keywords={keywords}
+  canonical={shareUrl}
+  ogType="article"
+  ogTitle={post.data.title}
+  ogDescription={post.data.description || SITE.description}
+  ogImage={ogImage}
+>
+  <meta slot="head" name="blog-slug" content={post.id} />
+
+  <Header variant="post" />
+
+  <main id="app-content" class="flex-grow">
+    <div id={`post-${post.id}`} data-post-slug={post.id}>
+      <div class="flex items-center justify-between mb-8">
+        <a
+          href="/"
+          class="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors block"
+          title="Back to list"
+          aria-label="Back to list"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+        </a>
+        <button
+          type="button"
+          data-copy-link={shareUrl}
+          class="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
+          title="Copy shareable link"
+          aria-label="Copy shareable link"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mb-8 border-b border-gray-200 dark:border-gray-800 pb-6">
+        <h1 class="text-4xl sm:text-5xl font-black text-gray-900 dark:text-gray-100 leading-tight mb-4 tracking-tight">
+          {post.data.title}
+        </h1>
+        <div class="text-xs text-gray-500 dark:text-gray-400 font-bold tracking-widest uppercase flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            />
+          </svg>
+          Published on {publishedLabel}
+        </div>
+      </div>
+
+      {
+        post.data.coverImage && (
+          <img
+            src={post.data.coverImage}
+            alt={post.data.title}
+            class="w-full max-h-[480px] object-cover rounded-2xl mb-8"
+          />
+        )
+      }
+
+      <div class="flex flex-col lg:flex-row gap-10">
+        <div class="flex-grow min-w-0">
+          <article class="py-8 markdown-body">
+            <Content />
+          </article>
+
+          <div class="flex items-center gap-4 mt-8 mb-4 border-t border-b border-gray-200 dark:border-gray-800 py-3 w-full">
+            <button
+              type="button"
+              data-like-btn
+              class="flex items-center gap-2 text-gray-400 hover:text-red-500 transition-colors group cursor-pointer"
+              aria-label="Like post"
+            >
+              <svg
+                id="btn-like-icon"
+                class="w-6 h-6 transition-colors text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+              <span
+                id="like-count"
+                class="font-bold text-gray-900 dark:text-gray-100 text-sm"
+              >
+                0
+              </span>
+            </button>
+            <div class="h-6 w-px bg-gray-300 dark:bg-gray-700"></div>
+            <button
+              type="button"
+              data-bookmark-btn
+              class="flex items-center gap-2 text-gray-400 hover:text-blue-500 transition-colors group cursor-pointer"
+              title="Bookmark Post"
+              aria-label="Bookmark post"
+            >
+              <svg
+                id="btn-bookmark-icon"
+                class="w-6 h-6 transition-colors text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div id="comments-container"></div>
+
+          <RelatedPosts posts={relatedPosts} />
+        </div>
+
+        <TableOfContents headings={headings} />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+
+  <script>
+    import { initInteractions } from '../../../scripts/interactions';
+    import { initComments } from '../../../scripts/comments';
+    import { initWidgets } from '../../../scripts/widget-loader';
+    import { showToast } from '../../../scripts/toast';
+
+    const slugMeta = document.querySelector<HTMLMetaElement>('meta[name="blog-slug"]');
+    const slug = slugMeta?.content ?? '';
+
+    if (slug) {
+      initInteractions(slug);
+      initComments('comments-container', slug);
+    }
+
+    initWidgets(document);
+
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+    copyBtn?.addEventListener('click', async () => {
+      const url = copyBtn.dataset.copyLink || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Link copied to clipboard!', 'success');
+      } catch {
+        showToast('Could not copy link.', 'error');
+      }
+    });
+  </script>
+</BaseLayout>

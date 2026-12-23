@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+---
+
+<BaseLayout title={SITE.title} description={SITE.description} keywords={SITE.keywords}>
+  <Header variant="home" title={SITE.title} />
+
+  <nav
+    id="main-nav"
+    class="flex border-b border-gray-200 dark:border-gray-800 mb-6 overflow-x-auto"
+  >
+    <button
+      id="btn-tab-internal"
+      type="button"
+      class="py-3 px-6 text-sm font-bold tracking-widest uppercase border-b-2 border-gray-900 text-gray-900 dark:border-gray-100 dark:text-gray-100 focus:outline-none whitespace-nowrap transition-colors cursor-pointer"
+    >
+      Internal Blogs
+    </button>
+    <button
+      id="btn-tab-external"
+      type="button"
+      class="py-3 px-6 text-sm font-bold tracking-widest uppercase border-b-2 border-transparent text-gray-400 dark:text-gray-600 hover:text-gray-900 dark:hover:text-gray-100 focus:outline-none whitespace-nowrap transition-colors cursor-pointer"
+    >
+      External Publications
+    </button>
+  </nav>
+
+  <div id="search-container" class="mb-10 max-w-lg">
+    <input
+      type="text"
+      id="search-input"
+      placeholder="Search blogs..."
+      aria-label="Search blogs"
+      class="w-full py-2 bg-transparent border-b border-gray-300 dark:border-gray-700 focus:border-gray-900 dark:focus:border-gray-100 focus:outline-none transition-colors text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 text-sm font-bold tracking-wider"
+    />
+  </div>
+
+  <div id="tab-internal" class="block flex-grow">
+    <main id="app-content">
+      {
+        posts.length === 0 ? (
+          <div class="text-center py-20">
+            <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-gray-100">
+              No publications.
+            </h3>
+            <p class="text-gray-500 mb-8 text-lg italic">
+              Add a markdown file in <code>src/content/blog/</code> to publish your first post.
+            </p>
+          </div>
+        ) : (
+          <div class="grid gap-10">
+            {posts.map((post) => {
+              const searchText = `${post.data.title} ${post.data.description} ${post.data.keywords} ${post.id}`.toLowerCase();
+              return (
+                <a
+                  href={`/blogs/${post.id}`}
+                  data-blog-card
+                  data-search-text={searchText}
+                  class="border-l-4 border-gray-900 dark:border-gray-100 pl-6 py-2 hover:bg-gray-50 dark:hover:bg-[#1a1a1a] block transition-colors group"
+                >
+                  {post.data.coverImage && (
+                    <img
+                      src={post.data.coverImage}
+                      alt={post.data.title}
+                      class="w-full h-48 object-cover rounded-xl mb-4"
+                      loading="lazy"
+                    />
+                  )}
+                  <h3 class="text-2xl font-bold mb-1 text-gray-900 dark:text-gray-100 group-hover:underline underline-offset-4">
+                    {post.data.title}
+                  </h3>
+                  <div class="text-xs text-gray-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                      />
+                    </svg>
+                    {formatDate(post.data.date)}
+                  </div>
+                  {post.data.description && (
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+                      {post.data.description}
+                    </p>
+                  )}
+                </a>
+              );
+            })}
+          </div>
+        )
+      }
+      <div
+        id="search-no-results"
+        class="hidden text-center py-20 text-gray-500 dark:text-gray-400"
+      >
+        <p class="text-lg font-bold">No matching posts found.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="tab-external" class="hidden flex-grow">
+    <div id="external-articles-list" class="space-y-4"></div>
+  </div>
+
+  <Footer />
+
+  <script>
+    import '../scripts/home';
+  </script>
+</BaseLayout>

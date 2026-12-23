@@ -1,0 +1,104 @@
+name: Deploy Blog & Notify
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      notify_slug:
+        description: 'Optional blog slug to send notifications for (without .md)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      new_posts: ${{ steps.detect.outputs.new_posts }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect newly added posts
+        id: detect
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.notify_slug }}" ]; then
+            SAFE_SLUG="$(printf '%s' "${{ inputs.notify_slug }}" | tr -cd 'a-zA-Z0-9_-')"
+            if [ -n "$SAFE_SLUG" ]; then
+              echo "new_posts=[\"src/content/blog/${SAFE_SLUG}.md\"]" >> "$GITHUB_OUTPUT"
+            else
+              echo "new_posts=[]" >> "$GITHUB_OUTPUT"
+            fi
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            ADDED=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- 'src/content/blog/*.md' | jq -R -s -c 'split("\n") | map(select(length > 0))')
+            echo "new_posts=${ADDED}" >> "$GITHUB_OUTPUT"
+          else
+            echo "new_posts=[]" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [build, deploy]
+    if: needs.build.outputs.new_posts != '[]' && needs.build.outputs.new_posts != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send notifications for new posts
+        env:
+          NEW_POSTS: ${{ needs.build.outputs.new_posts }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NEWSLETTER_FROM: ${{ secrets.NEWSLETTER_FROM }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/notify-new-posts.mjs

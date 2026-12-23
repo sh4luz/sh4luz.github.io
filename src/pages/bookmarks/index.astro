@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE } from '../../config/site';
+---
+
+<BaseLayout
+  title={`My Bookmarks - ${SITE.title}`}
+  description={`Saved articles on ${SITE.title}.`}
+  canonical={`${SITE.url}/bookmarks/`}
+  enableOneSignal={false}
+>
+  <Header variant="subpage" title="My Bookmarks" />
+
+  <main id="bookmarks-content" class="flex-grow">
+    <div class="flex flex-col items-center justify-center py-24">
+      <div class="w-10 h-10 border-4 border-gray-200 dark:border-gray-800 border-t-gray-900 dark:border-t-gray-100 rounded-full animate-spin"></div>
+    </div>
+  </main>
+
+  <Footer />
+
+  <script>
+    import '../../scripts/bookmarks';
+  </script>
+</BaseLayout>

@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  enableOneSignal?: boolean;
+  maxWidthClass?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  keywords = SITE.keywords,
+  canonical,
+  ogType = 'website',
+  ogTitle = ogType === 'website' ? `${SITE.shortTitle} - Thoughts & Code` : title,
+  ogDescription = ogType === 'website' ? SITE.ogDescription : description,
+  ogImage = SITE.ogImage,
+  enableOneSignal = true,
+  maxWidthClass = 'max-w-5xl lg:max-w-6xl',
+} = Astro.props;
+
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).href;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+
+    <title>{title}</title>
+    <meta name="title" content={ogTitle} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={SITE.author} />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="language" content="English" />
+    {
+      SITE.googleSiteVerifications.map((token) => (
+        <meta name="google-site-verification" content={token} />
+      ))
+    }
+
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href={`${SITE.url}/rss.xml`}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogTitle} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:site" content={SITE.twitterMetaHandle} />
+    <meta name="twitter:creator" content={SITE.twitterMetaHandle} />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content={SITE.shortTitle} />
+    <meta name="application-name" content={SITE.shortTitle} />
+    <meta name="msapplication-TileColor" content="#141414" />
+
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+
+    {
+      enableOneSignal && (
+        <>
+          <script
+            src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"
+            defer
+          />
+          <script is:inline define:vars={{ appId: SITE.oneSignalAppId }}>
+            window.OneSignalDeferred = window.OneSignalDeferred || [];
+            OneSignalDeferred.push(async function (OneSignal) {
+              await OneSignal.init({
+                appId: appId,
+                notifyButton: {
+                  enable: true,
+                },
+              });
+              OneSignal.Slidedown.promptPush();
+            });
+          </script>
+        </>
+      )
+    }
+
+    <slot name="head" />
+  </head>
+
+  <body
+    class="bg-[#fcfcfc] text-gray-900 font-sans p-4 sm:p-12 transition-colors duration-300 dark:bg-[#141414] dark:text-gray-100"
+  >
+    <div class={`${maxWidthClass} mx-auto flex flex-col min-h-screen`}>
+      <slot />
+    </div>
+
+    <script>
+      import '../scripts/theme';
+      import '../scripts/newsletter';
+    </script>
+  </body>
+</html>

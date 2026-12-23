@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`Terms of Service - ${SITE.shortTitle}`}
+  description={`Terms of Service for ${SITE.title}.`}
+  canonical={`${SITE.url}/terms-of-service.html`}
+  enableOneSignal={false}
+  maxWidthClass="max-w-3xl"
+>
+  <header class="py-8 mb-8 border-b-2 border-gray-200 dark:border-gray-800 flex justify-between items-center">
+    <h1 class="text-3xl font-bold">Terms of Service</h1>
+    <a
+      href="/"
+      class="text-sm font-bold uppercase tracking-widest hover:opacity-70 text-gray-500 dark:text-gray-400"
+    >
+      ← Back Home
+    </a>
+  </header>
+
+  <main class="flex-grow text-gray-700 dark:text-gray-300 leading-relaxed space-y-6">
+    <p class="text-sm text-gray-500">Last updated: {SITE.legal.lastUpdated}</p>
+
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">1. Acceptance of Terms</h3>
+      <p>
+        By accessing and interacting with {SITE.title} (such as reading articles or leaving
+        comments), you agree to be bound by these Terms of Service.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">2. User Conduct &amp; Comments</h3>
+      <p>
+        Users are expected to be respectful. Comments that include spam, hate speech, harassment, or
+        malicious links will be deleted. We reserve the right to remove any comment or block any
+        user at our discretion without prior notice.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">3. Intellectual Property</h3>
+      <p>
+        All articles, original code snippets, and content on this blog are the property of{' '}
+        {SITE.author} unless otherwise explicitly specified. You may not republish full articles
+        without permission, but you are highly encouraged to share links to the content.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">4. Google Authentication</h3>
+      <p>
+        To leave comments on this blog, you may sign in using your Google account via Google OAuth.
+        By doing so, you authorize this blog to access your basic Google profile information (name,
+        email address, and public profile picture) solely for the purpose of authentication and
+        displaying your identity alongside your comments. We do not store your Google password. You
+        may revoke access at any time from your{' '}
+        <a
+          href="https://myaccount.google.com/permissions"
+          class="text-blue-500 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Account permissions
+        </a>
+        .
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">5. Disclaimers</h3>
+      <p>
+        The information, code snippets, and tutorials on this blog are provided "as is" and for
+        educational purposes. The author is not liable for any errors, bugs, or damages arising from
+        the use of the provided code or information in production environments.
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

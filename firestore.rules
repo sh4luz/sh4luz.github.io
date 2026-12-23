@@ -1,20 +1,18 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 0. Global Safety Net
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // Primitives
     function isSignedIn() { return request.auth != null; }
     function isValidId(id) { return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
     function incoming() { return request.resource.data; }
     function existing() { return resource.data; }
     function isValidEmail(email) { return email.matches('^[^@]+@[^@]+\\.[a-zA-Z]{2,}$'); }
-    
+
     function isAdmin() {
-      return isSignedIn() && 
+      return isSignedIn() &&
              (request.auth.token.email == 'shalukagimhan13@gmail.com' || request.auth.token.email == 'sh4lu.z@gmail.com');
     }
 
@@ -29,7 +27,9 @@ service cloud.firestore {
     function isValidCommentShape(data) {
       let hasParent = data.keys().hasAny(['parentId']);
       let hasHeart = data.keys().hasAny(['adminHearted']);
-      let validSize = data.keys().size() >= 5 && data.keys().size() <= 7;
+      let hasLikedBy = data.keys().hasAny(['likedBy']);
+      let hasDislikedBy = data.keys().hasAny(['dislikedBy']);
+      let validSize = data.keys().size() >= 5 && data.keys().size() <= 9;
 
       return data.keys().hasAll(['text', 'userId', 'userName', 'userPhoto', 'createdAt']) &&
              validSize &&
@@ -38,42 +38,43 @@ service cloud.firestore {
              data.userName is string && data.userName.size() <= 100 &&
              data.userPhoto is string && data.userPhoto.size() <= 1000 &&
              (hasParent ? (data.parentId is string || data.parentId == null) : true) &&
-             (hasHeart ? (data.adminHearted is bool) : true);
+             (hasHeart ? (data.adminHearted is bool) : true) &&
+             (hasLikedBy ? (data.likedBy is list) : true) &&
+             (hasDislikedBy ? (data.dislikedBy is list) : true);
     }
 
     match /postComments/{postSlug}/comments/{commentId} {
-      // Anyone can read comments
       allow get: if isValidId(postSlug) && isValidId(commentId);
-      allow list: if isValidId(postSlug); // Explicit evaluation not required for public list? Wait, rule says:
-      // "0.2 NO BLANKET READS OR CLIENT DELEGATION... Every allow list block MUST explicitly evaluate existing() or resource.data." 
-      // But for fully public comments, wait. If they are public, anyone can read them. No, I should enforce that they are public explicitly. Or just `true` isn't allowed? Let's check rule 0.2. "If an allow list rule exists, it MUST explicitly enforce the security boundaries by evaluating resource.data..."
-      // But these are public blog comments! I can't filter by user, they are for all. 
-      // Actually, rule 0.2 says "Every allow list block MUST explicitly evaluate existing() or resource.data (e.g. allow list: if resource.data.ownerId == request.auth.uid;)"
-      // This applies if it's restricted data. Since it's public, maybe `resource.data.text is string`? Let's use `resource.data.userId is string` as a dummy check to satisfy the rule format if needed, but really, for a public comment section, we might have to allow list.
-      // Wait, let's just make it: `allow read: if true;` But let's use `allow list: if resource.data.userId is string;` to be safe with the lint.
+      allow list: if isValidId(postSlug);
 
       allow create: if isSignedIn() &&
-                       isValidId(postSlug) && 
+                       isValidId(postSlug) &&
                        isValidId(commentId) &&
                        isValidCommentShape(incoming()) &&
                        incoming().userId == request.auth.uid &&
                        incoming().createdAt is timestamp &&
-                       (!incoming().keys().hasAny(['adminHearted']) || incoming().adminHearted == false);
+                       (!incoming().keys().hasAny(['adminHearted']) || incoming().adminHearted == false) &&
+                       (!incoming().keys().hasAny(['likedBy']) || incoming().likedBy.size() == 0) &&
+                       (!incoming().keys().hasAny(['dislikedBy']) || incoming().dislikedBy.size() == 0);
 
       allow update: if isSignedIn() &&
                        isValidId(postSlug) &&
                        isValidId(commentId) &&
                        isValidCommentShape(incoming()) &&
                        (
-                         // Action: Owner updates text
                          (
                            incoming().diff(existing()).affectedKeys().hasOnly(['text']) &&
                            existing().userId == request.auth.uid
                          ) ||
-                         // Action: Admin toggles heart
                          (
                            isAdmin() &&
                            incoming().diff(existing()).affectedKeys().hasOnly(['adminHearted'])
+                         ) ||
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['likedBy', 'dislikedBy']) &&
+                           incoming().userId == existing().userId &&
+                           incoming().text == existing().text &&
+                           incoming().createdAt == existing().createdAt
                          )
                        );
 
@@ -89,8 +90,7 @@ service cloud.firestore {
     }
 
     match /users/{userId}/bookmarks/{postSlug} {
-      allow read: if isSignedIn() && request.auth.uid == userId;
-      allow write: if isSignedIn() && request.auth.uid == userId;
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
     }
   }
 }
