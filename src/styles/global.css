@@ -2,14 +2,32 @@
 @import "katex/dist/katex.min.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --serif: "Newsreader", "Noto Serif Sinhala", serif;
+  --display: "Fraunces", "Abhaya Libre", serif;
+  --sans: "Jost", "Noto Sans Sinhala", sans-serif;
+}
+
+@theme {
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-display: var(--display);
+}
+
+h1,
+.font-display {
+  font-family: var(--display);
+}
+
 .markdown-body {
-  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  font-family: var(--serif);
   color: inherit;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
 .markdown-body h1 {
+  font-family: var(--display);
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
@@ -23,6 +41,7 @@
 }
 
 .markdown-body h2 {
+  font-family: var(--display);
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 1.25rem;
@@ -32,6 +51,7 @@
 }
 
 .markdown-body h3 {
+  font-family: var(--display);
   font-size: 1.25rem;
   font-weight: 700;
   margin-bottom: 1rem;
