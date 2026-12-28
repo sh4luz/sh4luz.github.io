@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "notify:dry": "node scripts/notify-new-posts.mjs"
+    "notify:dry": "node scripts/notify-new-posts.mjs",
+    "vectors:update": "node scripts/update-vectors.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

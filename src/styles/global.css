@@ -345,3 +345,66 @@ html.dark .blog-widget-error {
 html.dark .markdown-body .katex {
   color: #f9fafb;
 }
+
+.ai-summary-aurora {
+  position: absolute;
+  inset: -40px -20px auto -20px;
+  height: 110px;
+  background: radial-gradient(
+      65% 85% at 22% 10%,
+      rgba(59, 130, 246, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 85% at 55% 0%,
+      rgba(168, 85, 247, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 85% at 84% 12%,
+      rgba(45, 212, 191, 0.18),
+      transparent 70%
+    );
+  filter: blur(22px);
+}
+
+html.dark .ai-summary-aurora {
+  background: radial-gradient(
+      65% 85% at 22% 10%,
+      rgba(96, 165, 250, 0.28),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 85% at 55% 0%,
+      rgba(192, 132, 252, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 85% at 84% 12%,
+      rgba(45, 212, 191, 0.22),
+      transparent 70%
+    );
+}
+
+.audio-player-glow {
+  position: absolute;
+  inset: -30px auto auto -30px;
+  width: 240px;
+  height: 110px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.14) 0%,
+    rgba(45, 212, 191, 0.08) 45%,
+    transparent 75%
+  );
+  filter: blur(24px);
+}
+
+html.dark .audio-player-glow {
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.2) 0%,
+    rgba(45, 212, 191, 0.12) 45%,
+    transparent 75%
+  );
+}

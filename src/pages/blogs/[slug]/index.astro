@@ -5,8 +5,19 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import TableOfContents from '../../../components/TableOfContents.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import AiSummary from '../../../components/AiSummary.astro';
+import AudioPlayer from '../../../components/AudioPlayer.astro';
 import { getRelatedPosts } from '../../../lib/related';
 import { SITE } from '../../../config/site';
+import {
+  buildBlogPostingSchema,
+  buildBreadcrumbSchema,
+  detectPrimaryLang,
+  estimateReadingStats,
+  extractFirstImage,
+  parseKeywords,
+  resolveAbsoluteUrl,
+} from '../../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -32,26 +43,53 @@ const fallbackKeywords = post.data.title
   .filter((w) => w.length > 2)
   .join(', ');
 const keywords = post.data.keywords || fallbackKeywords;
-const ogImage = post.data.coverImage
-  ? new URL(post.data.coverImage, SITE.url).href
-  : SITE.ogImage;
+const keywordsList = parseKeywords(keywords);
 
+const rawBody = post.body ?? '';
+const postLang = detectPrimaryLang(`${post.data.title} ${post.data.description} ${rawBody}`);
+const readingStats = estimateReadingStats(rawBody);
+const extractedImage = post.data.coverImage || extractFirstImage(rawBody);
+const ogImage = extractedImage ? resolveAbsoluteUrl(extractedImage) : SITE.ogImage;
+const ogImageIsFallback = !extractedImage;
+
+const publishedIso = post.data.date.toISOString();
 const publishedLabel = post.data.date.toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 });
+
+const postJsonLd = [
+  buildBlogPostingSchema({
+    post,
+    url: shareUrl,
+    image: ogImage,
+    lang: postLang,
+    stats: readingStats,
+    keywordsList,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: `${SITE.url}/` },
+    { name: post.data.title, url: shareUrl },
+  ]),
+];
 ---
 
 <BaseLayout
   title={`${post.data.title} - ${SITE.title}`}
-  description={post.data.description || SITE.description}
+  description={post.data.description || post.data.aiDesc || SITE.description}
   keywords={keywords}
   canonical={shareUrl}
+  lang={postLang}
   ogType="article"
   ogTitle={post.data.title}
-  ogDescription={post.data.description || SITE.description}
+  ogDescription={post.data.description || post.data.aiDesc || SITE.description}
   ogImage={ogImage}
+  ogImageIsFallback={ogImageIsFallback}
+  publishedTime={publishedIso}
+  modifiedTime={publishedIso}
+  tags={keywordsList}
+  jsonLd={postJsonLd}
 >
   <meta slot="head" name="blog-slug" content={post.id} />
 
@@ -93,20 +131,24 @@ const publishedLabel = post.data.date.toLocaleDateString('en-GB', {
         </button>
       </div>
 
-      <div class="mb-8 border-b border-gray-200 dark:border-gray-800 pb-6">
+      <div class="mb-6 border-b border-gray-200 dark:border-gray-800 pb-6">
         <h1 class="text-4xl sm:text-5xl font-black text-gray-900 dark:text-gray-100 leading-tight mb-4 tracking-tight">
           {post.data.title}
         </h1>
-        <div class="text-xs text-gray-500 dark:text-gray-400 font-bold tracking-widest uppercase flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-            />
-          </svg>
-          Published on {publishedLabel}
+        <div class="text-xs text-gray-500 dark:text-gray-400 font-bold tracking-widest uppercase flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span class="inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+            Published on <time datetime={publishedIso}>{publishedLabel}</time>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{readingStats.minutes} min read</span>
         </div>
       </div>
 
@@ -115,6 +157,8 @@ const publishedLabel = post.data.date.toLocaleDateString('en-GB', {
           <img
             src={post.data.coverImage}
             alt={post.data.title}
+            fetchpriority="high"
+            decoding="async"
             class="w-full max-h-[480px] object-cover rounded-2xl mb-8"
           />
         )
@@ -122,7 +166,21 @@ const publishedLabel = post.data.date.toLocaleDateString('en-GB', {
 
       <div class="flex flex-col lg:flex-row gap-10">
         <div class="flex-grow min-w-0">
-          <article class="py-8 markdown-body">
+          {post.data.audio && (
+            <AudioPlayer
+              slug={post.id}
+              audioUrl={post.data.audio}
+              label={post.data.audioLabel}
+            />
+          )}
+
+          <AiSummary
+            slug={post.id}
+            aiDesc={post.data.aiDesc}
+            description={post.data.description}
+          />
+
+          <article class="py-6 markdown-body">
             <Content />
           </article>
 
@@ -195,6 +253,8 @@ const publishedLabel = post.data.date.toLocaleDateString('en-GB', {
     import { initInteractions } from '../../../scripts/interactions';
     import { initComments } from '../../../scripts/comments';
     import { initWidgets } from '../../../scripts/widget-loader';
+    import { initAiSummary } from '../../../scripts/ai-summary';
+    import { initAudioPlayer } from '../../../scripts/audio-player';
     import { showToast } from '../../../scripts/toast';
 
     const slugMeta = document.querySelector<HTMLMetaElement>('meta[name="blog-slug"]');
@@ -205,6 +265,8 @@ const publishedLabel = post.data.date.toLocaleDateString('en-GB', {
       initComments('comments-container', slug);
     }
 
+    initAiSummary();
+    initAudioPlayer();
     initWidgets(document);
 
     const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');

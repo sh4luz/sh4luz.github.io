@@ -30,6 +30,11 @@ export const SITE = {
   avatarUrl: 'https://github.com/sh4luz.png',
   devToUsername: 'shaluka',
   mediumRssUrl: 'https://medium.com/feed/@shalukagimhan',
+  ai: {
+    embedQueryEndpoint: 'https://embed-api.sh4lu.workers.dev/query',
+    // Public 0-coin key strictly for free /query search (never put a coin-bearing key here)
+    embedQueryApiKey: 'sg-7540be25-48d4-41e0-bb3e-26e362cf00a3',
+  },
   about: {
     metaDescription:
       'About Shaluka Gimhan — Passionate developer exploring the web, building tools, and sharing journey.',

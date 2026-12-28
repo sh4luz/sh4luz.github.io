@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
+import { parseKeywords } from '../lib/seo';
 
 function escapeXml(value: string): string {
   return value
@@ -19,12 +20,17 @@ export const GET: APIRoute = async () => {
   const itemsXml = posts
     .map((post) => {
       const link = `${SITE.url}/blogs/${post.id}`;
+      const categories = parseKeywords(post.data.keywords)
+        .slice(0, 6)
+        .map((tag) => `      <category>${escapeXml(tag)}</category>`)
+        .join('\n');
+      const categoriesBlock = categories ? `\n${categories}` : '';
       return `    <item>
       <title>${escapeXml(post.data.title)}</title>
       <link>${escapeXml(link)}</link>
-      <guid>${escapeXml(link)}</guid>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
       <pubDate>${post.data.date.toUTCString()}</pubDate>
-      <description>${escapeXml(post.data.description)}</description>
+      <description>${escapeXml(post.data.description || post.data.aiDesc)}</description>${categoriesBlock}
     </item>`;
     })
     .join('\n');
@@ -35,7 +41,8 @@ export const GET: APIRoute = async () => {
     <title>${escapeXml(SITE.title)}</title>
     <link>${escapeXml(SITE.url)}</link>
     <description>${escapeXml(SITE.description)}</description>
-    <language>en-us</language>
+    <language>si</language>
+    <lastBuildDate>${(posts[0]?.data.date ?? new Date()).toUTCString()}</lastBuildDate>
     <atom:link href="${escapeXml(`${SITE.url}/rss.xml`)}" rel="self" type="application/rss+xml" />
 ${itemsXml}
   </channel>

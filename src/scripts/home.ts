@@ -19,6 +19,13 @@ interface MediumItem {
   pubDate?: string;
 }
 
+type VectorMap = Record<string, number[]>;
+
+const SEMANTIC_MIN_SCORE = 0.32;
+const SEMANTIC_RELATIVE_RATIO = 0.78;
+const SEMANTIC_DEBOUNCE_MS = 350;
+const MAX_QUERY_CHARS = 1500;
+
 function isSafeHttpsUrl(raw: string): boolean {
   try {
     const parsed = new URL(raw);
@@ -26,6 +33,29 @@ function isSafeHttpsUrl(raw: string): boolean {
   } catch {
     return false;
   }
+}
+
+function cosineSimilarity(a: number[], b: number[]): number {
+  if (a.length !== b.length || a.length === 0) return 0;
+  let dot = 0;
+  let normA = 0;
+  let normB = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    dot += a[i] * b[i];
+    normA += a[i] * a[i];
+    normB += b[i] * b[i];
+  }
+  if (normA === 0 || normB === 0) return 0;
+  return dot / (Math.sqrt(normA) * Math.sqrt(normB));
+}
+
+interface QueryEmbeddingResponse {
+  data?: Array<{ embedding?: number[] }>;
+}
+
+function extractEmbeddingVector(payload: unknown): number[] | null {
+  const embedding = (payload as QueryEmbeddingResponse | null)?.data?.[0]?.embedding;
+  return Array.isArray(embedding) && embedding.length > 0 ? embedding : null;
 }
 
 function renderSpinner(container: HTMLElement): void {
@@ -63,11 +93,22 @@ function initHome(): void {
   const tabExternal = document.getElementById('tab-external');
   const searchContainer = document.getElementById('search-container');
   const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const searchModeBadge = document.getElementById('search-mode-badge');
+  const cardsGrid = document.getElementById('blog-cards-grid');
   const externalList = document.getElementById('external-articles-list');
   const noResults = document.getElementById('search-no-results');
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
+  const originalCards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
 
   let externalLoaded = false;
+  let vectorsPromise: Promise<VectorMap | null> | null = null;
+  const queryVectorCache = new Map<string, number[]>();
+  let semanticTimer: number | null = null;
+  let semanticAbort: AbortController | null = null;
+  let latestQueryToken = 0;
+
+  const embedEndpoint = SITE.ai.embedQueryEndpoint.trim();
+  const embedApiKey = SITE.ai.embedQueryApiKey.trim();
+  const semanticEnabled = Boolean(embedEndpoint && embedApiKey);
 
   const activeClasses = [
     'border-gray-900',
@@ -80,6 +121,194 @@ function initHome(): void {
     'text-gray-400',
     'dark:text-gray-600',
   ];
+
+  function loadVectors(): Promise<VectorMap | null> {
+    if (!vectorsPromise) {
+      vectorsPromise = fetch('/vectors.json')
+        .then((res) => (res.ok ? (res.json() as Promise<VectorMap>) : null))
+        .catch(() => null);
+    }
+    return vectorsPromise;
+  }
+
+  async function fetchQueryVector(
+    query: string,
+    signal: AbortSignal
+  ): Promise<number[] | null> {
+    const normalized = query.slice(0, MAX_QUERY_CHARS).trim();
+    const cached = queryVectorCache.get(normalized.toLowerCase());
+    if (cached) return cached;
+
+    try {
+      const res = await fetch(embedEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${embedApiKey}`,
+        },
+        signal,
+        body: JSON.stringify({ input: normalized }),
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as unknown;
+      const vec = extractEmbeddingVector(data);
+      if (vec && vec.length > 0) {
+        queryVectorCache.set(normalized.toLowerCase(), vec);
+      }
+      return vec;
+    } catch {
+      return null;
+    }
+  }
+
+  function restoreOriginalOrder(): void {
+    if (!cardsGrid) return;
+    for (const card of originalCards) {
+      cardsGrid.appendChild(card);
+    }
+  }
+
+  function setSearchBadge(label: string | null): void {
+    if (!searchModeBadge) return;
+    if (!label) {
+      searchModeBadge.classList.add('hidden');
+      return;
+    }
+    searchModeBadge.textContent = label;
+    searchModeBadge.classList.remove('hidden');
+  }
+
+  function applyKeywordFilter(rawQuery: string): number {
+    const query = rawQuery.toLowerCase().trim();
+    const terms = query.split(/\s+/).filter(Boolean);
+    let visibleCount = 0;
+
+    if (!query) {
+      restoreOriginalOrder();
+    }
+
+    for (const card of originalCards) {
+      const haystack = card.dataset.searchText ?? '';
+      const matched =
+        !query || haystack.includes(query) || terms.every((t) => haystack.includes(t));
+      card.classList.toggle('hidden', !matched);
+      if (matched) visibleCount += 1;
+    }
+
+    if (noResults) {
+      noResults.classList.toggle('hidden', visibleCount > 0);
+    }
+    return visibleCount;
+  }
+
+  async function runSemanticSearch(rawQuery: string, token: number): Promise<void> {
+    if (!semanticEnabled || !cardsGrid) return;
+    const trimmed = rawQuery.trim();
+    if (trimmed.length < 3) return;
+
+    semanticAbort?.abort();
+    semanticAbort = new AbortController();
+    setSearchBadge('Searching...');
+
+    const [vectors, queryVec] = await Promise.all([
+      loadVectors(),
+      fetchQueryVector(trimmed, semanticAbort.signal),
+    ]);
+
+    if (token !== latestQueryToken) return;
+
+    if (!vectors || !queryVec) {
+      setSearchBadge(null);
+      return;
+    }
+
+    // Verify vector space dimensions match before scoring
+    const sampleVec = Object.values(vectors).find((v) => Array.isArray(v) && v.length > 0);
+    if (!sampleVec || sampleVec.length !== queryVec.length) {
+      setSearchBadge(null);
+      return;
+    }
+
+    const qLower = trimmed.toLowerCase();
+    const terms = qLower.split(/\s+/).filter(Boolean);
+
+    const scored = originalCards.map((card, originalIndex) => {
+      const slug = card.dataset.blogSlug ?? '';
+      const haystack = card.dataset.searchText ?? '';
+      const exactMatch = haystack.includes(qLower);
+      const termHits = terms.filter((t) => haystack.includes(t)).length;
+      const keywordBoost = exactMatch
+        ? 0.45
+        : terms.length > 0
+          ? (termHits / terms.length) * 0.25
+          : 0;
+
+      const postVec = vectors[slug];
+      const semanticScore =
+        postVec && postVec.length === queryVec.length
+          ? cosineSimilarity(queryVec, postVec)
+          : 0;
+
+      const combined = semanticScore + keywordBoost;
+      return { card, combined, semanticScore, exactMatch, termHits, originalIndex };
+    });
+
+    const topSemantic = Math.max(...scored.map((item) => item.semanticScore), 0);
+    const adaptiveCutoff = Math.max(
+      SEMANTIC_MIN_SCORE,
+      topSemantic * SEMANTIC_RELATIVE_RATIO
+    );
+
+    const ranked = scored
+      .map((item) => ({
+        ...item,
+        matched:
+          item.exactMatch ||
+          (terms.length > 0 && item.termHits === terms.length) ||
+          item.semanticScore >= adaptiveCutoff,
+      }))
+      .sort((a, b) => b.combined - a.combined || a.originalIndex - b.originalIndex);
+
+    let visibleCount = 0;
+    for (const item of ranked) {
+      cardsGrid.appendChild(item.card);
+      item.card.classList.toggle('hidden', !item.matched);
+      if (item.matched) visibleCount += 1;
+    }
+
+    if (noResults) {
+      noResults.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    setSearchBadge('AI Ranked');
+  }
+
+  function handleSearchInput(): void {
+    if (!searchInput) return;
+    const rawQuery = searchInput.value;
+    latestQueryToken += 1;
+    const token = latestQueryToken;
+
+    if (semanticTimer !== null) {
+      window.clearTimeout(semanticTimer);
+      semanticTimer = null;
+    }
+
+    if (!rawQuery.trim()) {
+      semanticAbort?.abort();
+      setSearchBadge(null);
+      applyKeywordFilter('');
+      return;
+    }
+
+    applyKeywordFilter(rawQuery);
+
+    if (semanticEnabled && rawQuery.trim().length >= 3) {
+      semanticTimer = window.setTimeout(() => {
+        void runSemanticSearch(rawQuery, token);
+      }, SEMANTIC_DEBOUNCE_MS);
+    }
+  }
 
   async function loadExternalArticles(): Promise<void> {
     if (!externalList || externalLoaded) return;
@@ -203,22 +432,28 @@ function initHome(): void {
 
   btnInternal?.addEventListener('click', () => switchTab('internal'));
   btnExternal?.addEventListener('click', () => switchTab('external'));
+  searchInput?.addEventListener('input', handleSearchInput);
 
-  searchInput?.addEventListener('input', () => {
-    const query = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    for (const card of cards) {
-      const haystack = card.dataset.searchText ?? '';
-      const matched = !query || haystack.includes(query);
-      card.classList.toggle('hidden', !matched);
-      if (matched) visibleCount += 1;
-    }
-
-    if (noResults) {
-      noResults.classList.toggle('hidden', visibleCount > 0);
+  // Press "/" to quickly focus search
+  window.addEventListener('keydown', (e) => {
+    if (
+      e.key === '/' &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      document.activeElement?.tagName !== 'INPUT' &&
+      document.activeElement?.tagName !== 'TEXTAREA'
+    ) {
+      e.preventDefault();
+      searchInput?.focus();
     }
   });
+
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery && searchInput) {
+    searchInput.value = initialQuery;
+    handleSearchInput();
+  }
 }
 
 initHome();

@@ -6,6 +6,7 @@ import { SITE } from '../config/site';
 <BaseLayout
   title={`Page Not Found - ${SITE.title}`}
   description="Redirecting to the homepage."
+  noindex={true}
   enableOneSignal={false}
 >
   <meta slot="head" http-equiv="refresh" content="0; URL='/'" />

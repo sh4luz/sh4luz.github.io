@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /bookmarks/
 
 Sitemap: https://sh4luz.github.io/sitemap.xml

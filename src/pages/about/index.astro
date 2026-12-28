@@ -3,6 +3,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { SITE } from '../../config/site';
+import { buildBreadcrumbSchema, buildPersonSchema } from '../../lib/seo';
+
+const aboutJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${SITE.url}/about/`,
+    name: `About ${SITE.author}`,
+    mainEntity: buildPersonSchema(),
+  },
+  buildBreadcrumbSchema([
+    { name: 'Home', url: `${SITE.url}/` },
+    { name: 'About', url: `${SITE.url}/about/` },
+  ]),
+];
 ---
 
 <BaseLayout
@@ -10,6 +25,7 @@ import { SITE } from '../../config/site';
   description={SITE.about.metaDescription}
   keywords={SITE.about.keywords}
   canonical={`${SITE.url}/about/`}
+  jsonLd={aboutJsonLd}
   enableOneSignal={false}
 >
   <Header variant="subpage" title="About Me" />
