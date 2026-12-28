@@ -48,6 +48,12 @@ export function initAudioPlayer(): void {
   const audio = root.querySelector<HTMLAudioElement>('[data-audio-el]');
   if (!audio || !audioSrc) return;
 
+  const toggleBtn = root.querySelector<HTMLButtonElement>('[data-audio-toggle]');
+  const panel = root.querySelector<HTMLElement>('[data-audio-panel]');
+  const chevron = root.querySelector<SVGElement>('[data-audio-chevron]');
+  const pillBadge = root.querySelector<HTMLElement>('[data-audio-pill-badge]');
+  const metaJumpBtn = document.querySelector<HTMLButtonElement>('[data-meta-audio-jump]');
+  const metaAudioLabel = document.querySelector<HTMLElement>('[data-meta-audio-label]');
   const playBtn = root.querySelector<HTMLButtonElement>('[data-audio-play]');
   const backBtn = root.querySelector<HTMLButtonElement>('[data-audio-back]');
   const fwdBtn = root.querySelector<HTMLButtonElement>('[data-audio-fwd]');
@@ -204,6 +210,21 @@ export function initAudioPlayer(): void {
     }
 
     const playing = !audio.paused && !audio.ended;
+    if (pillBadge) {
+      if (playing) {
+        pillBadge.textContent = formatTime(cur);
+        pillBadge.classList.remove('hidden');
+      } else if (hasDuration && cur > 0 && !audio.ended) {
+        pillBadge.textContent = formatTime(cur);
+        pillBadge.classList.remove('hidden');
+      } else if (hasDuration) {
+        pillBadge.textContent = formatTime(dur);
+        pillBadge.classList.remove('hidden');
+      }
+    }
+    if (metaAudioLabel && hasDuration) {
+      metaAudioLabel.textContent = `${formatTime(dur)} listen`;
+    }
     if (iconPlay) iconPlay.classList.toggle('hidden', playing || isBuffering);
     if (iconPause) iconPause.classList.toggle('hidden', !playing || isBuffering);
     if (iconLoading) iconLoading.classList.toggle('hidden', !isBuffering);
@@ -402,6 +423,30 @@ export function initAudioPlayer(): void {
     updateUI();
   });
 
+  toggleBtn?.addEventListener('click', () => {
+    if (!panel) return;
+    const nextOpen = panel.hidden;
+    panel.hidden = !nextOpen;
+    toggleBtn.setAttribute('aria-expanded', String(nextOpen));
+    chevron?.classList.toggle('rotate-180', nextOpen);
+    if (nextOpen) {
+      drawVisualizer();
+    }
+  });
+
+  metaJumpBtn?.addEventListener('click', () => {
+    if (panel && panel.hidden) {
+      panel.hidden = false;
+      toggleBtn?.setAttribute('aria-expanded', 'true');
+      chevron?.classList.add('rotate-180');
+      drawVisualizer();
+    }
+    root.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (audio.paused) {
+      void togglePlay();
+    }
+  });
+
   playBtn?.addEventListener('click', () => void togglePlay());
   backBtn?.addEventListener('click', () => seekToSeconds(audio.currentTime - 15));
   fwdBtn?.addEventListener('click', () => seekToSeconds(audio.currentTime + 15));
@@ -460,6 +505,10 @@ export function initAudioPlayer(): void {
     const map = getJsonCookie<ProgressMap>(PROGRESS_COOKIE);
     const saved = map?.[slug];
     if (saved && saved.time >= 3) {
+      if (pillBadge) {
+        pillBadge.textContent = formatTime(saved.time);
+        pillBadge.classList.remove('hidden');
+      }
       if (resumeLabel) {
         resumeLabel.textContent = `Continue from ${formatTime(saved.time)}`;
       }

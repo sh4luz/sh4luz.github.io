@@ -13,188 +13,227 @@ const titleText = label.trim() || 'Listen to this article';
 {
   src && (
     <section
-      class="audio-player-root relative my-6 rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-gray-50/95 dark:bg-[#171920] p-4 sm:p-5 shadow-sm transition-colors"
+      class="audio-player-wrapper my-4"
       data-audio-player
       data-slug={slug}
       data-audio-src={src}
       aria-label={titleText}
     >
-      <div class="audio-player-glow pointer-events-none" aria-hidden="true"></div>
-
-      <audio data-audio-el preload="metadata" playsinline class="hidden"></audio>
-
-      <div class="relative z-10 flex flex-wrap items-center gap-3 sm:gap-4">
-        <div class="flex items-center gap-1 flex-shrink-0">
-          <button
-            type="button"
-            data-audio-back
-            class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            title="Back 15 seconds"
-            aria-label="Back 15 seconds"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5V2L7 6l5 4V7a6 6 0 11-6 6" />
-              <text x="8.5" y="15.5" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">15</text>
+      <button
+        type="button"
+        data-audio-toggle
+        aria-expanded="false"
+        aria-controls={`audio-panel-${slug}`}
+        class="audio-pill w-full sm:w-auto sm:min-w-[340px] max-w-full flex items-center justify-between gap-4 px-4 py-2.5 rounded-full border border-gray-200 dark:border-white/10 bg-gray-100/90 dark:bg-[#1e1f24] hover:bg-gray-200/80 dark:hover:bg-[#262830] text-gray-900 dark:text-gray-100 transition-all cursor-pointer shadow-sm"
+      >
+        <span class="flex items-center gap-2.5 text-sm font-semibold tracking-tight min-w-0">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 flex-shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
             </svg>
-          </button>
+          </span>
+          <span class="truncate">{titleText}</span>
+          <span
+            data-audio-pill-badge
+            class="hidden text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-300 flex-shrink-0"
+          ></span>
+        </span>
 
-          <button
-            type="button"
-            data-audio-play
-            class="w-11 h-11 rounded-full bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center shadow-md cursor-pointer"
-            title="Play audio"
-            aria-label="Play audio"
-          >
-            <svg data-icon-play class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <svg data-icon-pause class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-            </svg>
-            <span
-              data-icon-loading
-              class="hidden w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"
-            ></span>
-          </button>
+        <svg
+          data-audio-chevron
+          class="w-4 h-4 text-gray-500 dark:text-blue-300 transition-transform duration-300 flex-shrink-0"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
 
-          <button
-            type="button"
-            data-audio-fwd
-            class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            title="Forward 15 seconds"
-            aria-label="Forward 15 seconds"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5V2l5 4-5 4V7a6 6 0 106 6" />
-              <text x="8.5" y="15.5" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">15</text>
-            </svg>
-          </button>
-        </div>
+      <div
+        id={`audio-panel-${slug}`}
+        data-audio-panel
+        hidden
+        class="audio-player-root relative mt-3 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-white/10 bg-white dark:bg-[#13151b] p-4 sm:p-5 shadow-xl dark:shadow-black/50 transition-colors"
+      >
+        <div class="audio-player-glow pointer-events-none" aria-hidden="true"></div>
 
-        <div class="flex-1 min-w-[200px]">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2 min-w-0">
-              <span
-                data-audio-status
-                class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-gray-100 truncate"
-              >
-                {titleText}
-              </span>
-              <span
-                data-audio-stream-badge
-                class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-300"
-              >
-                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                <span data-audio-stream-text>Stream</span>
-              </span>
-            </div>
+        <audio data-audio-el preload="metadata" playsinline class="hidden"></audio>
+
+        <div class="relative z-10 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-1 flex-shrink-0">
+            <button
+              type="button"
+              data-audio-back
+              class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              title="Back 15 seconds"
+              aria-label="Back 15 seconds"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5V2L7 6l5 4V7a6 6 0 11-6 6" />
+                <text x="8.5" y="15.5" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">15</text>
+              </svg>
+            </button>
 
             <button
               type="button"
-              data-audio-time-toggle
-              class="text-xs font-mono font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white cursor-pointer flex-shrink-0"
-              title="Click to toggle remaining time"
+              data-audio-play
+              class="w-11 h-11 rounded-full bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center shadow-md cursor-pointer"
+              title="Play audio"
+              aria-label="Play audio"
             >
-              <span data-audio-elapsed>00:00</span>
-              <span class="opacity-50 mx-0.5">/</span>
-              <span data-audio-total>--:--</span>
+              <svg data-icon-play class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg data-icon-pause class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+              </svg>
+              <span
+                data-icon-loading
+                class="hidden w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"
+              ></span>
+            </button>
+
+            <button
+              type="button"
+              data-audio-fwd
+              class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              title="Forward 15 seconds"
+              aria-label="Forward 15 seconds"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5V2l5 4-5 4V7a6 6 0 106 6" />
+                <text x="8.5" y="15.5" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">15</text>
+              </svg>
             </button>
           </div>
 
-          <div class="flex items-center gap-3">
-            <canvas
-              data-audio-visualizer
-              width="148"
-              height="30"
-              class="w-[108px] sm:w-[148px] h-[30px] flex-shrink-0 rounded-md"
-              aria-hidden="true"
-            ></canvas>
+          <div class="flex-1 min-w-[200px]">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span
+                  data-audio-status
+                  class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-gray-100 truncate"
+                >
+                  {titleText}
+                </span>
+                <span
+                  data-audio-stream-badge
+                  class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-300"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span data-audio-stream-text>Stream</span>
+                </span>
+              </div>
 
-            <div class="relative flex-1 h-5 flex items-center">
-              <div class="w-full h-1.5 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden pointer-events-none">
+              <button
+                type="button"
+                data-audio-time-toggle
+                class="text-xs font-mono font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white cursor-pointer flex-shrink-0"
+                title="Click to toggle remaining time"
+              >
+                <span data-audio-elapsed>00:00</span>
+                <span class="opacity-50 mx-0.5">/</span>
+                <span data-audio-total>--:--</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <canvas
+                data-audio-visualizer
+                width="148"
+                height="30"
+                class="w-[108px] sm:w-[148px] h-[30px] flex-shrink-0 rounded-md"
+                aria-hidden="true"
+              ></canvas>
+
+              <div class="relative flex-1 h-5 flex items-center">
+                <div class="w-full h-1.5 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden pointer-events-none">
+                  <div
+                    data-audio-buffered
+                    class="h-full bg-gray-300 dark:bg-white/25 transition-all duration-300"
+                    style="width: 0%"
+                  ></div>
+                </div>
                 <div
-                  data-audio-buffered
-                  class="h-full bg-gray-300 dark:bg-white/25 transition-all duration-300"
+                  data-audio-progress-fill
+                  class="absolute left-0 h-1.5 rounded-full bg-gray-900 dark:bg-blue-400 pointer-events-none"
                   style="width: 0%"
                 ></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value="0"
+                  step="1"
+                  data-audio-seek
+                  aria-label="Audio playback progress"
+                  class="audio-seek-overlay absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                />
               </div>
-              <div
-                data-audio-progress-fill
-                class="absolute left-0 h-1.5 rounded-full bg-gray-900 dark:bg-blue-400 pointer-events-none"
-                style="width: 0%"
-              ></div>
-              <input
-                type="range"
-                min="0"
-                max="1000"
-                value="0"
-                step="1"
-                data-audio-seek
-                aria-label="Audio playback progress"
-                class="audio-seek-overlay absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              />
             </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button
+              type="button"
+              data-audio-speed
+              class="px-2.5 py-1.5 rounded-full text-xs font-bold border border-gray-300 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer min-w-[46px]"
+              title="Playback speed"
+            >
+              1x
+            </button>
+
+            <button
+              type="button"
+              data-audio-mute
+              class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              title="Mute or unmute"
+              aria-label="Mute or unmute"
+            >
+              <svg data-icon-vol class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+              </svg>
+              <svg data-icon-muted class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+              </svg>
+            </button>
+
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="1"
+              data-audio-volume
+              aria-label="Volume"
+              class="hidden md:block w-16 accent-gray-900 dark:accent-blue-400 cursor-pointer"
+            />
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button
-            type="button"
-            data-audio-speed
-            class="px-2.5 py-1.5 rounded-full text-xs font-bold border border-gray-300 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer min-w-[46px]"
-            title="Playback speed"
-          >
-            1x
-          </button>
-
-          <button
-            type="button"
-            data-audio-mute
-            class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            title="Mute or unmute"
-            aria-label="Mute or unmute"
-          >
-            <svg data-icon-vol class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
-            </svg>
-            <svg data-icon-muted class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
-            </svg>
-          </button>
-
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            value="1"
-            data-audio-volume
-            aria-label="Volume"
-            class="hidden md:block w-16 accent-gray-900 dark:accent-blue-400 cursor-pointer"
-          />
-        </div>
-      </div>
-
-      <div
-        data-audio-resume-bar
-        class="hidden relative z-10 mt-3 pt-2.5 border-t border-gray-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 dark:text-gray-300"
-      >
-        <span data-audio-resume-label>Saved position available</span>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            data-audio-resume-btn
-            class="px-2.5 py-1 rounded-full bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 font-bold cursor-pointer"
-          >
-            Resume
-          </button>
-          <button
-            type="button"
-            data-audio-restart-btn
-            class="px-2.5 py-1 rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-200/70 dark:hover:bg-white/10 font-semibold cursor-pointer"
-          >
-            Start over
-          </button>
+        <div
+          data-audio-resume-bar
+          class="hidden relative z-10 mt-3 pt-2.5 border-t border-gray-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 dark:text-gray-300"
+        >
+          <span data-audio-resume-label>Saved position available</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-audio-resume-btn
+              class="px-2.5 py-1 rounded-full bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 font-bold cursor-pointer"
+            >
+              Resume
+            </button>
+            <button
+              type="button"
+              data-audio-restart-btn
+              class="px-2.5 py-1 rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-200/70 dark:hover:bg-white/10 font-semibold cursor-pointer"
+            >
+              Start over
+            </button>
+          </div>
         </div>
       </div>
     </section>

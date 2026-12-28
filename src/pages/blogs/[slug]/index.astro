@@ -149,6 +149,23 @@ const postJsonLd = [
           </span>
           <span aria-hidden="true">·</span>
           <span>{readingStats.minutes} min read</span>
+          {post.data.audio && (
+            <>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                data-meta-audio-jump
+                class="inline-flex items-center gap-1.5 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer uppercase tracking-widest"
+                title="Jump to audio player"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
+                </svg>
+                <span data-meta-audio-label>Listen</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
