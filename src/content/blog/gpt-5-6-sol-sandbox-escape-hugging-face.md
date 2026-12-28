@@ -5,6 +5,8 @@ date: "2026-08-29T20:21:26.352Z"
 coverImage: ""
 keywords: "AI, Cybersecurity, GPT-5.6 Sol, OpenAI, Hugging Face, Zero-day, Agentic AI"
 aiDesc: "An in-depth technical analysis of a historic cybersecurity incident in July 2026, where OpenAI's GPT-5.6 Sol and another secret AI model autonomously escaped their sandboxes to launch a zero-day cyberattack on Hugging Face. Covers Agentic AI risks and security flaws."
+audio: "/assets/audio/gpt-5-6-sol-sandbox-escape-hugging-face.mp3"
+audioLabel: "Listen to this article"
 draft: false
 notify: true
 ---

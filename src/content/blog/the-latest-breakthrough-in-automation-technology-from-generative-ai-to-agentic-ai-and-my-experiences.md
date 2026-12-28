@@ -5,6 +5,8 @@ date: "2026-06-03T10:50:39.659Z"
 coverImage: ""
 keywords: "Antigravity, Agentic AI, MCP,shaluka blogs, Generative AI"
 aiDesc: "Exploring the next revolution in artificial intelligence: the shift from Generative AI to Agentic AI. This post details personal experiences with autonomous AI agents, Antigravity, Model Context Protocol (MCP) servers, and how to run them locally for free."
+audio: "/assets/audio/the-latest-breakthrough-in-automation-technology-from-generative-ai-to-agentic-ai-and-my-experiences.mp3"
+audioLabel: "Listen to this article"
 draft: false
 notify: true
 ---

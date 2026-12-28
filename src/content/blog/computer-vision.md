@@ -5,6 +5,8 @@ date: "2026-06-02T02:43:42.183Z"
 coverImage: ""
 keywords: "shaluka blog, blog, Vision, Computer Vision, Computer Vision blog, Computer Vision blog sinhala"
 aiDesc: "An easy-to-understand introduction to Computer Vision. It explains how computers are trained to process, analyze, and understand images and videos using artificial intelligence and machine learning algorithms."
+audio: "/assets/audio/computer-vision.mp3"
+audioLabel: "Listen to this article"
 draft: false
 notify: true
 ---

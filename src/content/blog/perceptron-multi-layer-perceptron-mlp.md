@@ -5,6 +5,8 @@ date: "2026-08-30T11:34:48.457Z"
 coverImage: ""
 keywords: "AI, Artificial Intelligence, Machine Learning, Deep Learning, Neural Networks, Perceptron, Artificial Neuron, MLP, Multi-Layer Perceptron, Activation Functions, ReLU, Sigmoid, Forward Propagation, Loss Function, AI Winter, XOR Problem, sinhala, tutorial"
 aiDesc: "Tutorial Part 1: Fundamentals of Artificial Neural Networks, Deep Learning, and Machine Learning. Explaining the biological neuron, Rosenblatt's Perceptron, weights, biases, and mathematical decision boundaries. Discussing the AI Winter, the non-linear XOR problem, and linear separability. Introduction to Multi-Layer Perceptrons (MLP), hidden layers, and the Universal Approximation Theorem. Covers Activation Functions like Sigmoid, ReLU, and Softmax. Explains Forward Propagation and calculating error using a Loss Function. This is the foundational prerequisite for understanding how neural networks learn, leading directly into Part 2 which covers Backpropagation, Gradient Descent, weight optimization, and model training algorithms."
+audio: "/assets/audio/perceptron-multi-layer-perceptron-mlp.mp3"
+audioLabel: "Listen to this article"
 draft: false
 notify: true
 ---

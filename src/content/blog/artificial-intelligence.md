@@ -5,6 +5,8 @@ date: "2026-04-30T22:32:48.697Z"
 coverImage: ""
 keywords: "AI Sinhala, Artificial Intelligence, Machine Learning, Future Tech, AI Tools 2026, Deep Learning, Technology Sri Lanka, Prompt Engineering, Smart Future, Tech Education"
 aiDesc: "A comprehensive guide explaining what Artificial Intelligence (AI) is, how machine learning and deep learning work, and their impact on daily life. It covers the best AI tools available in 2026, prompt engineering, and the future challenges of technology in society."
+audio: "/assets/audio/artificial-intelligence.mp3"
+audioLabel: "Listen to this article"
 draft: false
 notify: true
 ---
