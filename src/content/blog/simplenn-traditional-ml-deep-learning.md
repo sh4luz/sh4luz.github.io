@@ -7,6 +7,7 @@ keywords: "aiml, Machine Learning, Deep Learning, SimpleNN, Neural Network"
 aiDesc: "A practical comparison between Traditional Machine Learning and Deep Learning using the SimpleNN project. It explains neural networks, algorithms, and how AI models are trained from a practical coding perspective."
 audio: "/assets/audio/simplenn-traditional-ml-deep-learning.mp3"
 audioLabel: "Listen to this article"
+audioAi: true
 draft: false
 notify: true
 ---

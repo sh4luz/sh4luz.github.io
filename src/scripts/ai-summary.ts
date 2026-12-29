@@ -54,7 +54,7 @@ export function initAiSummary(): void {
 
   toggleBtn?.addEventListener('click', () => {
     if (!panel) return;
-    const nextOpen = panel.hidden;
+    const nextOpen = Boolean(panel.hidden);
     panel.hidden = !nextOpen;
     toggleBtn.setAttribute('aria-expanded', String(nextOpen));
     chevron?.classList.toggle('rotate-180', nextOpen);

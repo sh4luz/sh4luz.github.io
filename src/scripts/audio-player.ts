@@ -64,7 +64,6 @@ export function initAudioPlayer(): void {
   const progressFill = root.querySelector<HTMLElement>('[data-audio-progress-fill]');
   const bufferedBar = root.querySelector<HTMLElement>('[data-audio-buffered]');
   const statusEl = root.querySelector<HTMLElement>('[data-audio-status]');
-  const streamTextEl = root.querySelector<HTMLElement>('[data-audio-stream-text]');
   const elapsedEl = root.querySelector<HTMLElement>('[data-audio-elapsed]');
   const totalEl = root.querySelector<HTMLElement>('[data-audio-total]');
   const timeToggleBtn = root.querySelector<HTMLButtonElement>('[data-audio-time-toggle]');
@@ -235,7 +234,7 @@ export function initAudioPlayer(): void {
 
     if (statusEl) {
       if (isBuffering) {
-        statusEl.textContent = 'Buffering stream...';
+        statusEl.textContent = 'Buffering...';
       } else if (playing) {
         statusEl.textContent = defaultLabel;
       } else if (cur > 0 && !audio.ended) {
@@ -243,10 +242,6 @@ export function initAudioPlayer(): void {
       } else {
         statusEl.textContent = defaultLabel;
       }
-    }
-
-    if (streamTextEl) {
-      streamTextEl.textContent = isBuffering ? 'Buffering' : playing ? 'Streaming' : 'Stream';
     }
 
     if (speedBtn) speedBtn.textContent = `${prefs.rate}x`;
@@ -425,7 +420,7 @@ export function initAudioPlayer(): void {
 
   toggleBtn?.addEventListener('click', () => {
     if (!panel) return;
-    const nextOpen = panel.hidden;
+    const nextOpen = Boolean(panel.hidden);
     panel.hidden = !nextOpen;
     toggleBtn.setAttribute('aria-expanded', String(nextOpen));
     chevron?.classList.toggle('rotate-180', nextOpen);
