@@ -34,7 +34,7 @@ interface Props {
 }
 
 const { post, allPosts } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content } = await render(post);
 const relatedPosts = getRelatedPosts(post.id, allPosts, 3);
 
 const shareUrl = `${SITE.url}/blogs/${post.id}`;
@@ -265,7 +265,7 @@ const postJsonLd = [
           <RelatedPosts posts={relatedPosts} />
         </div>
 
-        <TableOfContents headings={headings} manualToc={post.data.toc} />
+        <TableOfContents items={post.data.toc} />
       </div>
     </div>
   </main>

@@ -8,11 +8,26 @@ aiDesc: "Tutorial Part 1: Fundamentals of Artificial Neural Networks, Deep Learn
 audio: "/assets/audio/perceptron-multi-layer-perceptron-mlp.mp3"
 audioLabel: "Listen to this article"
 audioAi: true
+toc:
+  - id: "biological-inspiration"
+    label: "මිනිස් මොළයෙන් පරිගණකයට"
+  - id: "perceptron-math"
+    label: "Perceptron ගණනය කිරීම්"
+  - id: "xor-ai-winter"
+    label: "XOR Problem සහ AI Winter"
+  - id: "mlp"
+    label: "Multi-Layer Perceptron (MLP)"
+  - id: "activation-functions"
+    label: "Activation Functions"
+  - id: "forward-prop-loss"
+    label: "Forward Propagation සහ Loss Function"
 draft: false
 notify: true
 ---
 
 අපි හැමෝම අද AI ගැන කතා කළාට, මේ හැමදේකම පටන්ගත්තෙ කොතනින්ද කියලා ඔයා කවදාහරි හිතලා තියෙනවද? අද අපි කතා කරන්න යන්නේ  AI වල හදවත වන Neural Networks වල ආරම්භයේ ඉඳන්ම කතාවයි. ඒ කියන්නේ සරල Perceptron එකක ඉඳන් Multi-Layer Perceptron (MLP) එකක් දක්වා AI එකක් දියුණු වුණු හැටි .
+
+<span id="biological-inspiration" class="block scroll-mt-24"></span>
 
 ## මිනිස් මොළයෙන් පරිගණකයට (Biological Inspiration)
 
@@ -26,6 +41,8 @@ notify: true
 
 ![Biological Neuron vs Artificial Neuron](/assets/blog-images/1788089049435-1hkyltodpjjgo32docown5w.png)
 <sub><a href="https://towardsdatascience.com/the-concept-of-artificial-neurons-perceptrons-in-neural-networks-fab22249cbfc/">Towards Data Science</a></sub>
+
+<span id="perceptron-math" class="block scroll-mt-24"></span>
 
 ## Perceptron එකක් ගණනය කිරීම් කරන්නේ කොහොමද?
 
@@ -362,6 +379,8 @@ notify: true
 </script>
 ```
 
+<span id="xor-ai-winter" class="block scroll-mt-24"></span>
+
 ## The XOR Problem & AI Winter
 
 Perceptron එක මුලින්ම ආපු කාලේ හැමෝම හිතුවේ මේකෙන් ලෝකේ පෙරළන්න පුළුවන් වෙයි කියලා. සරල Logic Gates වෙන AND, OR, NAND, NOR වගේ දේවල් තනි සරල රේඛාවකින් වෙන් කරන්න (Linear Separability) මේකට පුළුවන් වුණා.
@@ -369,6 +388,8 @@ Perceptron එක මුලින්ම ආපු කාලේ හැමෝම �
 හැබැයි මේකේ ලොකු සීමාවක් තිබුණා. ඒ තමයි XOR ගේට්ටුව. XOR ගේට්ටුවේ ප්‍රතිදානයන් තනි සරල රේඛාවකින් කවදාවත්ම වෙන් කරන්න බැහැ. 1969 දී Marvin Minsky සහ Seymour Papert කියන පර්යේෂකයන් දෙන්නා පොතක් ලියලා මුළු ලෝකෙටම පෙන්නලා දුන්නා "මේ Perceptron එකකට XOR වගේ සරල දෙයක්වත් කරගන්න බැහැ" කියලා.
 ![linear vs non-linear separability xor problem coordinate plane](/assets/blog-images/1788090241497-linearly-and-non-linearly-separable-tlu.webp)
 <sub><a href="https://www.researchgate.net/figure/linearly-and-non-linearly-separable-TLU_fig11_323118197">Source Image</a></sub>
+
+<span id="mlp" class="block scroll-mt-24"></span>
 
 ## Multi-Layer Perceptron (MLP)
 
@@ -384,6 +405,8 @@ AI Winter එකෙන් ගොඩ එන්න විද්‍යාඥයෝ 
 ![Multi-Layer Perceptron Diagram](/assets/blog-images/1788090475333-images-1-.jpg)
 <sub><a href="https://www.researchgate.net/figure/Multi-Layer-Perceptron-MLP-diagram-with-four-hidden-layers-and-a-collection-of-single_fig1_334609713">Source Image</a></sub>
 
+<span id="activation-functions" class="block scroll-mt-24"></span>
+
 ## Activation Functions 
 
 Layer කීයක් තිබුණත්, අපි Activation Function එකක් පාවිච්චි කළේ නැත්නම් මුළු නියුරල් ජාලයම නිකන්ම නිකන් සරල Linear සමීකරණයක් (තනි සරල රේඛාවක්) බවට පත් වෙනවා. ඒ නිසා නියුරෝනයකට පණ දීලා සංකීර්ණ දේවල් හිතන්න පුරුදු කරන්නේ Activation Functions හරහායි.
@@ -393,6 +416,8 @@ Layer කීයක් තිබුණත්, අපි Activation Function එ�
 * Sigmoid: ලැබෙන Output එක 0 සහ 1 අතර අගයකට සීමා කරනවා.
 * ReLU (Rectified Linear Unit) $$f(z) = \max(0, z)$$  — මේක තමයි නූතන AI (Deep Learning) වල බහුලවම භාවිත වන වේගවත්ම ක්‍රමය. සෘණ අගයක් ආවොත් 0 කරනවා, ධන අගයක් ආවොත් ඒකම එළියට දෙනවා.
 * Softmax: Multi-class classification (බළලෙක්ද, බල්ලෙක්ද, කුරුල්ලෙක්ද වගේ තෝරාගැනීම් කිහිපයක්) වලදී එක එක දේට අදාළ සම්භාවිතාව (Probability %) ලබා ගන්න පාවිච්චි කරනවා.
+
+<span id="forward-prop-loss" class="block scroll-mt-24"></span>
 
 ## Forward Propagation සහ Loss Function 
 අපි දත්තයක් Input එකෙන් දුන්නාම, ඒක Weights, Biases සහ Activation Functions ඔක්කොම පහු කරගෙන Output එක දක්වා ගලාගෙන යන ක්‍රියාවලියට කියන්නේ Forward Propagation කියලයි.
