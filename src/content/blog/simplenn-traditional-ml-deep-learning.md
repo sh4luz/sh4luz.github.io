@@ -14,98 +14,46 @@ notify: true
 
 ![Machine Learning & Deep Learning](https://s3.ap-southeast-1.amazonaws.com/files-scs-prod/public%2Fimages%2F1605842918803-AI+vs+ML+vs+DL.png)
 
-Machine Learning (ML) සහ Deep Learning (DL) කියන්නේ වර්තමාන තොරතුරු තාක්ෂණ ක්ෂේත්‍රය තුළ නිතරම කතාබහට ලක්වෙන, නමුත් බොහෝ දෙනෙකුට පැහැදිලි අවබෝධයක් නොමැති සංකල්ප දෙකක්. කෙනෙක් අලුතින්ම AI ක්ෂේත්‍රයට ප්‍රවේශ වෙද්දී මතු වෙන ප්‍රධානම ගැටලුවක් තමයි, "සාම්ප්‍රදායික Machine learning ක්‍රමවේදයන් සහ නවීන Deep Learning ක්‍රමවේදයන් අතර ඇති ප්‍රායෝගික වෙනස කුමක්ද?" යන්න. විශේෂයෙන්ම Text Analysis (පෙළ විශ්ලේෂණය) වැනි කාර්යයකදී මෙම වෙනස ඉතාම පැහැදිලිව හඳුනාගන්න පුළුවන්.
+AI පැත්තට අලුතින් එන ගොඩක් අයට මුලින්ම පැටලෙන තැනක් තමයි සාම්ප්‍රදායික Machine Learning (ML) සහ Deep Learning (DL) අතර ඇත්තටම තියෙන ප්‍රායෝගික වෙනස මොකක්ද කියන එක. Theory විදියට diagrams බලලා "Deep Learning කියන්නේ ML වලම කොටසක්" කියලා කටපාඩම් කළාට, ඇත්තටම එකම ප්‍රශ්නෙකට මේ දෙකෙන් code ලියලා බලනකම් ඒ වෙනස හරියට ඔළුවට යන්නේ නෑ. අනික ගොඩක් අය හිතාගෙන ඉන්නේ Deep Learning කියන්නේ හැමවෙලේම ML වලට වඩා හොඳ දෙයක් කියලා — හැබැයි පොඩි dataset එකකදි ඇත්තටම වෙන්නේ මොකක්ද කියලා code එක run කරලා බැලුවම තමයි තේරෙන්නේ. ඒ වෙනස කෙලින්ම අත්හදා බලන්න පුළුවන් වෙන්න තමයි මම [SimpleNN](https://github.com/sh4luz/SimpleNN) කියන පොඩි open-source GitHub repo එක හැදුවේ. මේකේ කරලා තියෙන්නේ එකම Sentiment Analysis ප්‍රශ්නේ — ඒ කියන්නේ customer review එකක් positive ද negative ද කියලා හොයන එක — එකම dataset එක පාවිච්චි කරලා ML වලින් සහ DL වලින් දෙවිදියකට විසඳලා පෙන්නන එක.
 
-මේ වෙනස ප්‍රායෝගිකව අත්හදා බලන්න පුලුවන් විදිහට මම නිර්මාණය කරපු Open-source GitHub repository එකක් තමයි **SimpleNN** කියන්නේ. මේ ප්‍රොජෙක්ට් එක මම විශේෂයෙන්ම නිර්මාණය කළේ Sentiment Analysis (ලබා දී ඇති වාක්‍යයක් ධනාත්මකද සෘණාත්මකද යන්න හඳුනාගැනීම) සඳහා ML සහ DL භාවිතා වෙන ආකාරය සරලව පැහැදිලි කිරීමටයි.
+Repo එකේ තියෙන `sentiment_classifier_nb.py` file එක බැලුවොත් ඒකේ පාවිච්චි කරලා තියෙන්නේ සාම්ප්‍රදායික ML ක්‍රමය. Computer එකකට වචන කෙලින්ම තේරෙන්නේ නැති නිසා, මුලින්ම Scikit-learn වල තියෙන [`TfidfVectorizer`](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html) පාවිච්චි කරලා වාක්‍ය වල තියෙන වචන ඉලක්කම් වලට හරවනවා. [TF-IDF (Term Frequency-Inverse Document Frequency)](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) වලින් කරන වැඩේ හරිම බුද්ධිමත් — "the", "is", "and" වගේ හැම review එකකම නිතර එන වචන වලට අඩු බරක් දීලා, "exceeded", "broke", "terrible" වගේ sentiment එකට ඇත්තටම වැදගත් වෙන වචන වලට වැඩි බරක් දෙනවා. ඊට පස්සේ ඒ ඉලක්කම් ටික යවන්නේ [`MultinomialNB` (Multinomial Naive Bayes)](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.MultinomialNB.html) කියන සම්භාවිතාව මත වැඩ කරන classifier එකට. මේ ක්‍රමයේ ලොකුම වාසිය තමයි පුදුම විදියට සැහැල්ලු සහ වේගවත් වීම — GPU එකක් ඕනෙම නෑ, තත්පරේකින් train වෙනවා, ඒ වගේම මොන වචන නිසාද මේක positive හරි negative හරි කිව්වේ කියලා අපිට පැහැදිලිව බලාගන්නත් පුළුවන්. හැබැයි මේකේ පොඩි සීමාවකුත් තියෙනවා; මේක වචන එන පිළිවෙළ ගැන හිතන්නේ නෑ (bag-of-words විදියට බලන්නේ), ඒ නිසා "not good" වගේ උපහාසාත්මක හෝ සංකීර්ණ වාක්‍ය වලදි සමහර වෙලාවට පැටලෙන්න පුළුවන්.
 
-අපි දැන් බලමු මේ ප්‍රොජෙක්ට් එක ඇතුළේ මොනවද තියෙන්නේ සහ එයින් අපිට ඉගෙන ගන්න පුළුවන් මොනවද කියලා.
-
----
-
-## එකම ප්‍රශ්නයට විසඳුම් දෙකක්: ML vs. Deep Learning
-
-මෙහි ප්‍රධාන අරමුණ වෙන්නේ, එකම දත්ත කට්ටලයක් (Dataset) මත ක්‍රමවේද දෙකක් යටතේ Sentiment Classification සිදුකරන ආකාරය පෙන්වා දීමයි.
-
-### 1. සාම්ප්‍රදායික Machine Learning ප්‍රවේශය
-
-ඔබ ප්‍රොජෙක්ට් එකේ ඇති `sentiment_classifier_nb.py` ගොනුව පරීක්ෂා කළහොත්, එහි භාවිතා කර ඇත්තේ සාම්ප්‍රදායික ML ක්‍රමවේදයක් බව පෙනේවි. මෙහිදී **Scikit-learn** පුස්තකාලය භාවිතා කර වාක්‍යයක ඇති වචන සංඛ්‍යාත්මක දත්ත (Numerical data) බවට පත් කරන්නේ [TF-IDF (Term Frequency-Inverse Document Frequency)](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) තාක්ෂණය හරහායි. එයින් අදහස් වන්නේ යම්කිසි වචනයක් සමස්ත ලේඛනයට සාපේක්ෂව කොතරම් වැදගත්ද යන්න ගණනය කිරීමයි.
-
-ඉන්පසුව **Multinomial Naive Bayes** නම් සම්භාවිතාව (Probability) මත පදනම් වූ ඇල්ගොරිතමය හරහා අදාළ වාක්‍යය Positive ද Negative ද යන්න තීරණය කරනු ලබනවා.
-
-*   **මෙහි ප්‍රධාන වාසිය:** මෙම ක්‍රමය ගණනය කිරීම් අතින් ඉතාමත් සැහැල්ලු සහ වේගවත්. එමෙන්ම අදාළ තීරණයට එළඹුණේ කුමන වචන මත පදනම්වද යන්න පැහැදිලිව නිරීක්ෂණය කිරීමට (Interpretable) හැකි වීම.
-
-### 2. නවීන Deep Learning ප්‍රවේශය
-
-අනෙක් අතට `sentiment_classifier_nn.ipynb` කියන Jupyter Notebook එක නිර්මාණය කර තිබෙන්නේ **TensorFlow / Keras** භාවිතා කර ගොඩනැගූ Neural Network එකක් හරහායි. 
-
-මෙහිදී වචන හඳුනාගන්නේ හුදෙක් සංඛ්‍යාතයක් (Frequency) විදිහට නෙවෙයි. [Embedding Layer](https://www.tensorflow.org/text/guide/word_embeddings) එකක් හරහා සෑම වචනයකටම 16-dimensional අවකාශයක (Vector space) නිශ්චිත ස්ථානයක් ලබා දෙනවා. ඉන්පසුව Global Average Pooling සහ Dense Layers (ReLU සහ Sigmoid activation සමගින්) හරහා දත්ත විශ්ලේෂණය කර අවසාන තීරණය ලබාදීම සිදු වෙනවා.
-
-*   **මෙහි ප්‍රධාන වාසිය:** මේ ක්‍රමයට වචන වල හුදු තේරුම පමණක් නොව, වාක්‍යයේ වචන පෙළගැසී ඇති රටාව සහ සැඟවුණු අර්ථයන් (Semantic meanings and contextual sequences) තේරුම් ගැනීමේ හැකියාවක් පවතිනවා.
+අනිත් පැත්තෙන් `sentiment_classifier_nn.ipynb` notebook එකේ තියෙන්නේ TensorFlow / Keras වලින් හදපු Neural Network එකක්. මෙතනදි වචන නිකන් ගණන් කරනවා වෙනුවට, Keras වල [`Embedding` layer](https://keras.io/api/layers/core_layers/embedding/) එකක් හරහා හැම වචනයකටම 16-dimensional vector space එකක ස්ථානයක් ලබා දෙනවා ([TensorFlow Word Embeddings guide](https://www.tensorflow.org/text/guide/word_embeddings) එකේ මේක ලස්සනට පැහැදිලි කරලා තියෙනවා). ඒකෙන් වෙන්නේ සමාන තේරුම් තියෙන වචන vector space එකේ එක ළඟට එන එක. ඊට පස්සේ [`GlobalAveragePooling1D`](https://keras.io/api/layers/pooling_layers/global_average_pooling1d/) layer එකෙන් මුළු වාක්‍යයේම vectors වල සාමාන්‍යය අරන්, Dense layers (ReLU සහ අන්තිමට 0–1 අතර අගයක් දෙන Sigmoid activation එක්ක) හරහා යවලා තමයි අවසාන තීරණේ ගන්නේ. ලොකු datasets වලදි මේ විදියට වචන වල සැබෑ අර්ථය (semantics) අල්ලගන්න පුළුවන් වුණත්, පොඩි datasets වලදි Neural Network එකක් ඉක්මනට overfit වෙන්න පුළුවන් — ඒ කියන්නේ තේරුම් ගන්නවා වෙනුවට training data ටික කටපාඩම් කරගන්න බලනවා. ඒ නිසා හැම ප්‍රශ්නෙටම Deep Learning දාන්න යන්නේ නැතුව, data ප්‍රමාණය සහ resources අනුව හරි tool එක තෝරගන්න එක තමයි developer කෙනෙක් විදියට වැදගත්.
 
 ![](https://raw.githubusercontent.com/sh4luz/SimpleNN/main/src/SimpleNN.png)
 
-පහත Interactive widget එකෙන් Layers ගණන වෙනස් කරලා Neural Network Architecture එක සජීවීව නරඹන්න ඔබට පුළුවන්:
+පහළ widget එකෙන් layers ගාණ වෙනස් කරලා Neural Network architecture එක හැදෙන විදිය බලන්න පුළුවන්:
 
 ```widget
 nn-layer-visualizer
 ```
 
----
-
-## කුමන ක්‍රමවේදය වඩාත් සුදුසුද?
-
-පහත වගුවෙන් මේ ක්‍රම දෙකෙහි ප්‍රධාන තාක්ෂණික ලක්ෂණ සාරාංශ කර දක්වා තිබෙනවා. ඔබගේ මීළඟ AI ව්‍යාපෘතියට වඩාත් සුදුසු ක්‍රමය තීරණය කිරීමට මෙය උපකාරී වේවි.
-
 | ලක්ෂණය | Machine Learning (Naive Bayes) | Deep Learning (Neural Network) |
 | :--- | :--- | :--- |
-| **භාවිතා වන තාක්ෂණය** | scikit-learn, numpy | tensorflow, keras, numpy |
-| **දත්ත සකසන ක්‍රමය** | TF-IDF Vectorization | Word Embeddings (16-D vector space) |
-| **වේගය / සම්පත්** | ඉතා වේගවත්, අඩු පරිගණක සම්පත් | පුහුණු කිරීමට වැඩි කාලයක් සහ සම්පත් ගනී |
-| **අවබෝධය (Context)** | වචනවල සංඛ්‍යාතය පමණක් සලකයි | වචන වල සැබෑ අර්ථය (Semantics) තේරුම් ගනී |
-| **ප්‍රතිදානය (Output)** | පැහැදිලි සම්භාවිතා අගයක් (Probability) | 0.0 සිට 1.0 දක්වා (Sigmoid) පරාසයක් |
+| Libraries | scikit-learn, numpy | tensorflow, keras, numpy |
+| Text හරවන විදිය | TF-IDF Vectorization | Word Embeddings (16-D vector space) |
+| වේගය / Resources | ගොඩක් වේගවත්, අඩු CPU/RAM | Train වෙන්න වැඩි වෙලාවක් සහ resources යනවා |
+| Context තේරුම් ගැනීම | වචන එන වාර ගණන විතරයි බලන්නේ | වචන වල සැබෑ අර්ථය (semantics) අල්ලගන්නවා |
+| Output එක | කෙලින්ම probability අගයක් | 0.0 ඉඳන් 1.0 දක්වා (Sigmoid) අගයක් |
 
----
+## Dataset එක සහ ඔයාගේ Machine එකේ Run කරන විදිය
 
-## මොඩලය පුහුණු කිරීම සහ දත්ත (Training & Dataset)
-
-මෙම මොඩල ද්විත්වයම පුහුණු කර තිබෙන්නේ සැබෑ ලෝකයේ පාරිභෝගික ප්‍රතිචාර (Customer feedback) නියෝජනය කරන Review 100 කින් යුත් කුඩා දත්ත කට්ටලයක් (Dataset) භාවිතයෙනි. මෙහි ධනාත්මක ප්‍රතිචාර 50ක් සහ සෘණාත්මක ප්‍රතිචාර 50ක් සමබරව (Balanced) අඩංගු වෙනවා.
-
-*   **Positive Example:** *"Exceeded my expectations in every way"* 
-*   **Negative Example:** *"Broke within the first five minutes of use"* 
+මේ models දෙකම train කරලා තියෙන්නේ සැබෑ පාරිභෝගික ප්‍රතිචාර වගේ හදපු reviews 100ක පොඩි dataset එකකින් — positive reviews 50යි (උදා: *"Exceeded my expectations in every way"*), negative reviews 50යි (උදා: *"Broke within the first five minutes of use"*). පහළ graph එකේ පේනවා Neural Network එක epochs ගාණක් යද්දි තමන්ගේ loss එක ටික ටික අඩු කරගෙන accuracy එක වැඩි කරගන්න හැටි. Train වෙලා ඉවර වුණාම model එක `sentiment_model.keras` විදියටත්, වචන අංක වලට හරවන tokenizer එක `tokenizer.json` විදියටත් save වෙනවා.
 
 ![Training Loss & Accuracy](https://miro.medium.com/0*sBZ4CiiBnSl87CwS.png)
 
-ඉහත ප්‍රස්ථාරය නිරීක්ෂණය කළහොත්, Neural Network ආකෘතිය Epochs ගණනාවක් පුරා දත්ත වලින් ඉගෙන ගනිමින්, තමන්ගේ Loss අගය ක්‍රමානුකූලව අඩු කරගන්නා ආකාරය මනාවට පැහැදිලි වෙනවා. අවසානයේදී පුහුණු කළ මොඩලය `sentiment_model.keras` ලෙසත්, වචන හඳුනාගන්නා Tokenizer එක `tokenizer.json` ලෙසත් සුරක්ෂිත වෙනවා.
-
----
-
-## ඔබේ පරිගණකයේ මෙය ධාවනය කරන්නේ කෙසේද?
-
-මෙය න්‍යායාත්මකව ඉගෙන ගන්නවාට වඩා, ප්‍රායෝගිකව ධාවනය කර බැලීමෙන් ඔබට වැඩි අවබෝධයක් ලබාගත හැකියි. ඒ සඳහා පහත පියවර අනුගමනය කරන්න.
-
-**1. අවශ්‍ය Libraries Install කරගන්න:**
+නිකන් කියවනවට වඩා ඔයාගේ machine එකේම මේක run කරලා, ඔයාගෙම අලුත් වාක්‍ය දීලා models දෙකෙන් එන උත්තර සංසන්දනය කරලා බැලුවම තමයි මේකේ රසේ දැනෙන්නේ. මුලින්ම අවශ්‍ය packages ටික install කරගන්න:
 
 ```bash
 pip install tensorflow scikit-learn numpy jupyter
 ```
 
-**2. Naive Bayes Classifier එක ධාවනය කිරීම:**
-Terminal එකේ පහත විධානය ලබා දෙන්න. මෙය ක්ෂණිකව ක්‍රියාත්මක වී ප්‍රතිඵල ලබා දේවි.
+ඊට පස්සේ Naive Bayes script එක කෙලින්ම terminal එකෙන් run කරන්න පුළුවන්:
 
 ```bash
 python sentiment_classifier_nb.py
 ```
 
-**3. Neural Network එක ධාවනය කිරීම:**
-Jupyter Notebook හරහා ඩීප් ලර්නිං ක්‍රියාවලිය පියවරෙන් පියවර අධ්‍යයනය කරන්න.
+Neural Network එක බලන්න `jupyter notebook` run කරලා browser එකෙන් `sentiment_classifier_nn.ipynb` open කරගෙන cells ටික පිළිවෙළට run කරන්න. Code එක අරන් තමන්ගේ dataset එකකට වෙනස් කරලා බලන්න කැමති නම් repo එක මෙතන තියෙනවා: [https://github.com/sh4luz/SimpleNN](https://github.com/sh4luz/SimpleNN).
 
-```bash
-jupyter notebook
-```
-ඉන්පසු බ්‍රවුසරයෙන් `sentiment_classifier_nn.ipynb` ගොනුව විවෘත කර එහි ඇති සෙල් (cells) පිළිවෙලින් ක්‍රියාත්මක (Run) කරන්න.
-
----
-
-👉 **SimpleNN Repository එක මෙතනින් ලබාගන්න:** [https://github.com/sh4luz/SimpleNN](https://github.com/sh4luz/SimpleNN)
-
-*(ඔබටත් මෙවැනි ව්‍යාපෘති අත්හදා බලන්න උනන්දුවක් තියෙනවද? ඔබේ අදහස පහළින් Comment කරන්න!)*
+*(මේ වගේ පොඩි ML/DL projects ගැන ප්‍රශ්න හරි අදහස් හරි තියෙනවා නම් පහළින් comment කරන්න.)*

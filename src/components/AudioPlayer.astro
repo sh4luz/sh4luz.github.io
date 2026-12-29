@@ -4,9 +4,10 @@ interface Props {
   audioUrl?: string;
   label?: string;
   audioAi?: boolean;
+  durationLabel?: string | null;
 }
 
-const { slug, audioUrl = '', label = '', audioAi = false } = Astro.props;
+const { slug, audioUrl = '', label = '', audioAi = false, durationLabel = null } = Astro.props;
 const src = audioUrl.trim();
 const trimmedLabel = label.trim();
 const isDefaultLabel = !trimmedLabel || trimmedLabel.toLowerCase() === 'listen to this article';
@@ -42,8 +43,13 @@ const titleText =
           <span class="truncate">{titleText}</span>
           <span
             data-audio-pill-badge
-            class="hidden text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-300 flex-shrink-0"
-          ></span>
+            class:list={[
+              'text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-300 flex-shrink-0',
+              !durationLabel && 'hidden',
+            ]}
+          >
+            {durationLabel ?? ''}
+          </span>
         </span>
 
         <svg

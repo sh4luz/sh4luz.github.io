@@ -8,6 +8,7 @@ import RelatedPosts from '../../../components/RelatedPosts.astro';
 import AiSummary from '../../../components/AiSummary.astro';
 import AudioPlayer from '../../../components/AudioPlayer.astro';
 import { getRelatedPosts } from '../../../lib/related';
+import { formatAudioDuration, getAudioDurationSeconds } from '../../../lib/audio';
 import { SITE } from '../../../config/site';
 import {
   buildBlogPostingSchema,
@@ -48,6 +49,7 @@ const keywordsList = parseKeywords(keywords);
 const rawBody = post.body ?? '';
 const postLang = detectPrimaryLang(`${post.data.title} ${post.data.description} ${rawBody}`);
 const readingStats = estimateReadingStats(rawBody);
+const audioDurationLabel = formatAudioDuration(getAudioDurationSeconds(post.data.audio));
 const extractedImage = post.data.coverImage || extractFirstImage(rawBody);
 const ogImage = extractedImage ? resolveAbsoluteUrl(extractedImage) : SITE.ogImage;
 const ogImageIsFallback = !extractedImage;
@@ -162,7 +164,9 @@ const postJsonLd = [
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
                 </svg>
-                <span data-meta-audio-label>Listen</span>
+                <span data-meta-audio-label>
+                  {audioDurationLabel ? `${audioDurationLabel} listen` : 'Listen'}
+                </span>
               </button>
             </>
           )}
@@ -189,6 +193,7 @@ const postJsonLd = [
               audioUrl={post.data.audio}
               label={post.data.audioLabel}
               audioAi={post.data.audioAi}
+              durationLabel={audioDurationLabel}
             />
           )}
 
