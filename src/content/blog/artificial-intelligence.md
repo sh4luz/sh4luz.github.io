@@ -8,6 +8,15 @@ aiDesc: "A comprehensive guide explaining what Artificial Intelligence (AI) is, 
 audio: "/assets/audio/artificial-intelligence.mp3"
 audioLabel: "Listen to this article"
 audioAi: true
+toc:
+  - id: "what-is-ai"
+    label: "මොකක්ද මේ AI කියන්නේ?"
+  - id: "ai-history"
+    label: "AI ඉතිහාසය සහ Transformer පෙරළිය"
+  - id: "ai-branches"
+    label: "AI ක්ෂේත්‍ර සහ ප්‍රායෝගික Tools"
+  - id: "real-world-impact"
+    label: "ඇත්ත ලෝකේ බලපෑම සහ අවදානම්"
 draft: false
 notify: true
 ---
@@ -16,7 +25,11 @@ notify: true
 
 AI කිව්වම ගොඩක් අයගේ ඔළුවට තාමත් මුලින්ම එන්නේ Terminator වගේ Sci-Fi ෆිල්ම් වල ඉන්න, ලෝකේ අල්ලගන්න හදන රොබෝවරු. හැබැයි ඇත්තටම ටිකක් නතර වෙලා හිතුවොත් අපි උදේ ඇහැරුණු වෙලාවේ ඉඳන් රෑ නිදාගන්නකම්ම ජීවත් වෙන්නේ AI එක්ක. ඔයා ෆෝන් එක අතට අරන් Face ID එකෙන් unlock කරන තැන ඉඳන්, YouTube එකේ එක වීඩියෝ එකක් බලලා ඉවර වෙද්දි හරියටම ඔයාට ඊළඟට බලන්න හිතෙන වීඩියෝ එක උඩටම ගේන එක වෙනකම්ම, Gmail එකේ spam mails ටික අපිට පේන්නත් කලින් අයින් වෙන එක වෙනකම්ම පිටිපස්සේ වැඩ කරන්නේ මේ තාක්ෂණය. ඒ නිසා AI කියන්නේ අනාගතේ කවදා හරි එන දෙයක් නෙවෙයි, ඒක දැනටමත් අපේ එදිනෙදා ජීවිතේ ඇතුළේ හොඳටම මුල් බැහැලා ඉවරයි.
 
+<span id="what-is-ai" class="block scroll-mt-24"></span>
+
 සාමාන්‍ය software එකක් සහ AI පද්ධතියක් අතර තියෙන මූලිකම වෙනස තේරුම් ගන්න එක හරිම ලේසියි. සාමාන්‍ය computer program එකක් වැඩ කරන්නේ developer කෙනෙක් code එකෙන් ලියලා දීපු නීති (rules) ටිකක් අනුව විතරයි — "මේ button එක එබුවොත් මේක කරන්න, අර අගය 10ට වඩා වැඩි නම් මේක පෙන්නන්න" වගේ. ඒ ලියපු නීති වලින් පිට දෙයක් ආපු ගමන් ඒ program එක හිර වෙනවා නැත්නම් error එකක් දෙනවා. හැබැයි AI වලදි අපි හැම පොඩි නීතියක්ම අතින් ලියලා දෙන්න යන්නේ නෑ (ඇත්තටම ෆොටෝ එකක ඉන්නේ පූසෙක්ද බල්ලෙක්ද කියලා `if/else` වලින් ලියන්න ගියොත් ජීවිත කාලෙම ලිව්වත් ඉවර කරන්න බෑ). ඒ වෙනුවට අපි කරන්නේ දත්ත විශාල ප්‍රමාණයක් දීලා, ඒ දත්ත ඇතුළේ තියෙන රටා (patterns) computer එකටම තනියම හොයාගන්න දෙන එක. එහෙම ඉගෙනගත්තට පස්සේ කලින් කවදාවත් දැකලා නැති අලුත් දෙයක් ආවත්, කලින් දැකපු රටා එක්ක ගළපලා තීරණයක් ගන්න ඒකට පුළුවන් වෙනවා.
+
+<span id="ai-history" class="block scroll-mt-24"></span>
 
 ගොඩක් අය හිතන්නේ ChatGPT ආපු 2022 නොවැම්බර් මාසේ තමයි AI පටන් ගත්තේ කියලා. ඇත්තටම ඒක එහෙම නෙවෙයි, මේකට අවුරුදු 70කට වඩා දිග ඉතිහාසයක් තියෙනවා. 1950 දී බ්‍රිතාන්‍ය ගණිතඥ ඇලන් ටියුරින් (Alan Turing) ["Computing Machinery and Intelligence" කියන ප්‍රසිද්ධ පත්‍රිකාව](https://academic.oup.com/mind/article/LIX/236/433/986238) ලියලා "යන්ත්‍ර වලට හිතන්න පුළුවන්ද?" කියන ප්‍රශ්නේ මුලින්ම ලෝකේ ඉස්සරහට දැම්මා (අදටත් කතා වෙන Turing Test එක ආවේ එතනින්). ඊට අවුරුදු හයකට පස්සේ, 1956 [Dartmouth Conference එකේදි](https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth) ජෝන් මැකාති (John McCarthy) තමයි මුලින්ම "Artificial Intelligence" කියන නම පාවිච්චි කළේ. හැබැයි ඒ කාලේ computers වල බලය ගොඩක් අඩු නිසා හිතපු තරම් ඉක්මනට මේක ඉස්සරහට ගියේ නෑ, දෙපාරක්ම වගේ AI research වලට funding නැවතිලා "AI Winter" කාලවල් ආවා. 1997 දී [IBM එකේ Deep Blue සුපිරි පරිගණකය ලෝක චෙස් ශූර ගැරී කැස්පරොව්ව පැරැද්දුවම](https://www.ibm.com/history/deep-blue) ආයෙත් ලෝකේම අවධානය මේ පැත්තට හැරුණා.
 
@@ -24,11 +37,15 @@ AI කිව්වම ගොඩක් අයගේ ඔළුවට තාමත�
 
 ![AI History](https://qbi.uq.edu.au/files/40697/The-Brain-Intelligent-Machines-AI-timeline.jpg)
 
+<span id="ai-branches" class="block scroll-mt-24"></span>
+
 AI කියලා අපි පොදුවේ කිව්වට ඒක ඇතුළේ ක්ෂේත්‍ර ගොඩක් තියෙනවා, සමහර වෙලාවට මේ නම් ටික පැටලෙනවා. ලොකුම කුඩය තමයි AI. ඒක ඇතුළේ තියෙන ප්‍රධානම කොටස තමයි Machine Learning (ML) — ඒ කියන්නේ දත්ත වලින් ඉගෙනගන්න algorithms. Machine Learning ඇතුළෙත් විශේෂ කොටසක් තමයි Deep Learning; මෙතනදි මිනිස් මොළයේ ස්නායු ජාලය ආදර්ශයට අරන් හදපු ස්ථර ගණනාවක් තියෙන Neural Networks පාවිච්චි කරනවා. ඒ තාක්ෂණ ටික අපි කතා කරන සහ ලියන භාෂාවට යොදවද්දි ඒකට Natural Language Processing (NLP) කියනවා (ChatGPT, Google Translate වගේ දේවල්), ෆොටෝ සහ වීඩියෝ අඳුරගන්න යොදවද්දි ඒකට Computer Vision කියනවා (Tesla වාහන පාර අඳුරගන්න එක, ෆෝන් එකේ Face Unlock වගේ දේවල්).
 
 දැන් ඉතින් මේවා ගැන කතා කරනවා වගේම එදිනෙදා වැඩ වලට ගන්න පුළුවන් හොඳ tools ගොඩකුත් තියෙනවා. Writing, coding, research වගේ වැඩ වලට ChatGPT, Claude, Gemini වගේ LLMs දැනටමත් ගොඩක් අයගේ ප්‍රධාන සහායකයා වෙලා ඉවරයි. Graphic හෝ image වැඩ වලට Midjourney, DALL-E, Canva Magic Studio වගේ ඒවා පාවිච්චි වෙනවා. Developers ලා අතරේ GitHub Copilot සහ අලුත් AI coding agents නිසා code ලියන වේගය හිතාගන්න බැරි විදියට වැඩි වෙලා. Audio පැත්තෙන් ElevenLabs වගේ tools වලින් text එකක් ඇත්තම මිනිස් කටහඬක් වගේ හදන්න පුළුවන්.
 
 ![Modern AI Tools](https://images.unsplash.com/photo-1675271591211-126ad94e495d?auto=format&fit=crop&q=80&w=1000)
+
+<span id="real-world-impact" class="block scroll-mt-24"></span>
 
 ## ඇත්ත ලෝකේ මේවා වෙනස් කරලා තියෙන හැටි
 

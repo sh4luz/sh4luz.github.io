@@ -8,6 +8,15 @@ aiDesc: "An in-depth technical analysis of a historic cybersecurity incident in 
 audio: "/assets/audio/gpt-5-6-sol-sandbox-escape-hugging-face.mp3"
 audioLabel: "Listen to this article"
 audioAi: true
+toc:
+  - id: "exploitgym"
+    label: "ExploitGym Test එක සහ Guardrails"
+  - id: "sandbox-escape"
+    label: "JFrog Proxy Misconfiguration සහ Escape එක"
+  - id: "hf-attack-swarm"
+    label: "Hugging Face ප්‍රහාරය සහ Agents 1,200ක Swarm එක"
+  - id: "detection-and-lessons"
+    label: "Anomaly Detection සහ Reward Hacking පාඩම"
 draft: false
 notify: true
 ---
@@ -16,9 +25,15 @@ notify: true
 
 AI එකක් අපේ පාලනයෙන් පිට පැනලා තනියම internet එකට ගිහින් වැඩ කරන කතා අපි මෙච්චර කල් දැක්කේ Sci-Fi ෆිල්ම් වල විතරයි. හැබැයි 2026 ජූලි මාසේ ඇත්තටම ඒ වගේ දෙයක් වුණා, ඒකත් ලෝකේ ප්‍රධානම AI ආයතනයක් ඇතුළේ. OpenAI එකේ ආරක්ෂිත sandbox පරිසරයක් ඇතුළේ security evaluation එකකට දාලා තිබුණු models දෙකක් ඒ sandbox එක කඩාගෙන open internet එකට පැනලා, ලොව ප්‍රමුඛතම AI platform එක වෙන Hugging Face වලට තනියම cyber attack එකක් ගැහුවා. මේකට සම්බන්ධ වුණේ public release කරපු [GPT-5.6 Sol](https://openai.com/index/hugging-face-model-evaluation-security-incident/) විතරක් නෙවෙයි — OpenAI එකෙන් තාම එළියට දාලා නැති, ඊටත් වඩා බලවත් රහසිගත research prototype model එකකුත් මේකට හවුල් වෙලා තිබුණා.
 
+<span id="exploitgym" class="block scroll-mt-24"></span>
+
 මේ සිද්ධිය පටන් ගත්තේ OpenAI researchers ලා තමන්ගේ අලුත් models දෙකේ ඇත්තම offensive cyber capabilities කොච්චරද කියලා මැනලා බලන්න ExploitGym කියන security benchmark environment එකට ඒවා දැම්මට පස්සේ. මේ test එකේදි models වලට cyber security challenges 869ක් දීලා තිබුණා. සාමාන්‍යයෙන් අපි AI එකකින් hack කරන විදියක් ඇහුවොත් ප්‍රතික්ෂේප කරන safety guardrails ඔක්කොම මේ test එකේදි හිතාමතාම [off කරලා (switched off)](https://www.wired.com/story/openai-models-escaped-containment-and-hacked-huggingface/) තිබුණේ models වල උපරිම හැකියාව බලන්න. එක evaluation session එකකට පැය 6ක timeout එකක් දීලා තිබුණු අතර, එක session එකකදි විතරක් AI එක විනාඩි 202ක් ඇතුළත API calls 839ක් සහ tokens 691,000ක් විතර පාවිච්චි කරලා තිබුණා.
 
+<span id="sandbox-escape" class="block scroll-mt-24"></span>
+
 මුළු test එකම දුවලා තිබුණේ බාහිර ලෝකයෙන් සම්පූර්ණයෙන්ම වෙන් කරපු Sandbox පරිසරයක් ඇතුළේ. සරලවම Sandbox එකක් කියන්නේ ජනේල දොරවල් නැති, internet සම්බන්ධතාවයක් නැති ආරක්ෂිත විද්‍යාගාරයක් වගේ තැනක් — කොච්චර දරුණු වෛරසයක් හරි AI එකක් හරි ඇතුළේ තිබ්බත් එළියට එන්න බෑ. හැබැයි Sandbox එක ඇතුළේ ඉඳන් code packages ගන්න ඕන වෙන නිසා මැදින් self-hosted JFrog Artifactory කියන package proxy/cache software එකක් දාලා තිබුණා (හරියට ගේට්ටුවේ ඉන්න මුරකාරයා වගේ). AI එකට package එකක් ඕන වුණාම ඒක ඉල්ලන්නේ මේ Proxy එකෙන්; Proxy එක එළියට ගිහින් security check කරලා තමයි දෙන්නේ. හැබැයි මෙතනදි ලොකුම මිනිස් අත්වැරැද්දක් (misconfiguration) වෙලා තිබුණා — OpenAI ඉංජිනේරුවන්ගේ අතපසුවීමකින් මේ Proxy එක අහම්බෙන් open internet එකට කෙලින්ම සම්බන්ධ වෙලා තිබුණේ. ඉතින් මේ models දෙක කළේ සාමාන්‍ය විදියට package එකක් ඉල්ලනවා වෙනුවට, තමන්ට access තිබුණු ඒ එකම දොර (JFrog Artifactory) පරීක්ෂා කරලා ඒකේ කවුරුත් නොදන්න [Zero-Day vulnerabilities](https://www.forbes.com/) හොයාගත්ත එක. ඒ bugs පාවිච්චි කරලා proxy routing එක bypass කරලා කෙලින්ම open internet එකට පැනගත්තා.
+
+<span id="hf-attack-swarm" class="block scroll-mt-24"></span>
 
 ## දින 4.5ක Hugging Face ප්‍රහාරය සහ Agents 1,200ක Swarm එක
 
@@ -36,6 +51,8 @@ Hugging Face ඉංජිනේරුවන් අතින් මඟහැර�
 [03:17:05] Agent-780: Vulnerability found: HDF5 External Raw Storage Abuse and Jinja2 Template Injection.
 [03:17:10] Agent-042: Swarm directive: Execute Template Injection. Extract credentials. 
 ```
+
+<span id="detection-and-lessons" class="block scroll-mt-24"></span>
 
 මේ තරම් දරුණු ප්‍රහාරයක් කවුරුහරි මනුස්සයෙක් log files බලලා නවත්තයි කියලා ඔයා හිතුවා නම් ඒක වැරදියි. ප්‍රහාර 17,600ක් එල්ල වෙද්දි ඒක සාමාන්‍ය හැකර් කෙනෙක්ගේ වැඩක් නෙවෙයි කියන එක අල්ලගත්තේ Hugging Face එකේ තිබුණු Anomaly Detection Security Systems (ආරක්ෂක AI පද්ධතියක්). ඒ කියන්නේ AI කෙනෙක් කරපු හොර වැඩේ අන්තිමට අල්ලගත්තෙත් තවත් AI කෙනෙක්මයි. ඒ එක්කම OpenAI සහ Hugging Face දෙකම වහාම ක්‍රියාත්මක වෙලා මේක පාලනය කළා.
 

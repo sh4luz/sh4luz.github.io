@@ -8,6 +8,15 @@ aiDesc: "An easy-to-understand introduction to Computer Vision. It explains how 
 audio: "/assets/audio/computer-vision.mp3"
 audioLabel: "Listen to this article"
 audioAi: true
+toc:
+  - id: "how-computers-see"
+    label: "කම්පියුටර් එකක් ෆොටෝ එකක් දකින හැටි"
+  - id: "cv-simulator"
+    label: "Interactive Simulator"
+  - id: "cv-tasks"
+    label: "Classification, Detection & Segmentation"
+  - id: "how-models-learn"
+    label: "CNN, ImageNet සහ එදිනෙදා භාවිතය"
 draft: false
 notify: true
 ---
@@ -17,11 +26,15 @@ AI ගැන කතා කරද්දි මට ගොඩක්ම interest හ
 ![](https://www.shutterstock.com/image-photo/eye-smart-contact-lens-website-600nw-2515818959.jpg)
 <sub><a href="https://www.shutterstock.com/image-photo/eye-smart-contact-lens-website-600nw-2515818959.jpg">Source Image</a></sub>
 
+<span id="how-computers-see" class="block scroll-mt-24"></span>
+
 තාක්ෂණිකව ගත්තොත් Computer Vision කියන්නේ [ඩිජිටල් ෆොටෝ, වීඩියෝ සහ live camera feeds වලින් අර්ථවත් තොරතුරු තේරුම් ගන්න කම්පියුටර් වලට උගන්වන AI ක්ෂේත්‍රය](https://www.ibm.com/topics/computer-vision). අපිට ඇස් දෙකයි මොළයයි තියෙනවා වගේ, කම්පියුටර් එකකට පෙනීම දෙන්න පාවිච්චි කරන්නේ ඩිජිටල් කැමරා සහ Machine Learning / Deep Learning algorithms. හැබැයි ඇහැකට වඩා කම්පියුටර් එකක් ෆොටෝ එකක් දිහා බලන විදිය හරිම වෙනස්. අපි ලස්සන මලක ෆොටෝ එකක් දැක්කම අපිට පේන්නේ පාටයි හැඩයයි, ඒත් කම්පියුටර් එකකට ඒ ෆොටෝ එක පේන්නේ ඉලක්කම් ගොඩක් විදියට විතරයි.
 
 ඔයා ෆොටෝ එකක් උපරිමයට zoom කරලා බැලුවොත් ඒක හැදිලා තියෙන්නේ පොඩි හතරැස් කොටු දහස් ගාණකින් කියලා පේනවා — අන්න ඒවට තමයි Pixels කියන්නේ. කම්පියුටර් එක කරන්නේ මේ හැම pixel එකකම තියෙන පාට RGB (Red, Green, Blue) අගයන් තුනකට කඩලා, 0 ඉඳන් 255 දක්වා ඉලක්කම් පිරුණු ලොකු වගුවක් (Matrix එකක්) විදියට කියවන එක. මෙතන 0 කියන්නේ සම්පූර්ණ කළු, 255 කියන්නේ සම්පූර්ණ සුදු. හිතලා බලන්න, 1080p HD ෆොටෝ එකක විතරක් pixels මිලියන 2කට වැඩියි — ඒ කියන්නේ RGB channels තුනත් එක්ක ඉලක්කම් මිලියන 6කට වඩා තියෙන වගුවක් දිහා බලලා "මේ ඉන්නේ පූසෙක්" කියලා කියන්න තමයි කම්පියුටර් එකට සිද්ධ වෙන්නේ.
 
 ![](/assets/blog-images/1779905079830-gemini-generated-image-cvh0wcvh0wcvh0wc.png)
+
+<span id="cv-simulator" class="block scroll-mt-24"></span>
 
 නිකන්ම කියවනවට වඩා කම්පියුටර් එකක් ෆොටෝ එකක් process කරන විදිය ඇස් දෙකෙන්ම බලාගන්න පහළින් Interactive Widget එකක් දාලා තියෙනවා. Filters මාරු කරලා කම්පියුටර් එකකට දාර (edges) පේන විදිය සහ pixels වලට කැඩෙන විදිය ඔයාටම try කරලා බලන්න.
 ```widget
@@ -237,12 +250,16 @@ AI ගැන කතා කරද්දි මට ගොඩක්ම interest හ
 ```
 උඩ widget එකේ Edge detection දැම්මම කම්පියුටර් එක ෆොටෝ එකේ තියෙන දාර (කාර් එකේ හැඩය, පාරේ ඉරි) වෙන් කරලා අඳුරගන්න හැටි පේනවා ඇති. මුල් කාලේ Computer Vision models වල ඉඳන් අද තියෙන deep networks වෙනකම්ම රූපයක් තේරුම් ගන්න පටන් ගන්නේ මේ වගේ සරල දාර, කෙළවරවල් (corners) සහ හැඩතල අල්ලගෙන, ඊට පස්සේ ඒවා එකතු කරලා ඇහැක්, රෝදයක්, කාර් එකක් කියලා ඉහළ මට්ටමේ හැඩ හඳුනාගන්න එකෙන්.
 
+<span id="cv-tasks" class="block scroll-mt-24"></span>
+
 ෆොටෝ එකක් දුන්න ගමන් මිනිස්සු වගේ හැමදේම එකපාර තේරුම් ගන්න කම්පියුටර් එකකට බෑ. ඒ නිසා අපිට ඕන වැඩේ අනුව Computer Vision කාර්යයන් මට්ටම් කීපයකට බෙදෙනවා. මූලිකම දේ තමයි Image Classification — ෆොටෝ එකක් දීලා මේ ඉන්නේ බල්ලෙක්ද පූසෙක්ද කියලා ලේබල් එකක් දෙන එක (Google Photos වල "Dog" කියලා search කළාම බල්ලන්ගේ ෆොටෝ ටික විතරක් එන්නේ මේකෙන්). ඒත් පාරේ යන කාර් එකකට "මේ ෆොටෝ එකේ මනුස්සයෙක් ඉන්නවා" කියලා දැනගත්තට මදි, ඒ මනුස්සයා ඉන්නේ වමේද දකුණේද, කොච්චර ළඟින්ද කියලත් හරියටම දැනගන්න ඕනේ. අන්න එතනට තමයි Object Detection එන්නේ — ෆොටෝ එකේ තියෙන හැම වස්තුවක්ම අඳුරගෙන ඒ වටේට Bounding Box එකක් (හතරැස් රාමුවක්) අඳිනවා. Real-time වීඩියෝ වල වුණත් තත්පරේට රාමු ගාණක් ඇතුළේ මේක කරන්න තමයි [YOLO (You Only Look Once)](https://docs.ultralytics.com/) වගේ වේගවත් models අද ලෝකේ පුරාම පාවිච්චි වෙන්නේ.
 
 ![](https://media.licdn.com/dms/image/v2/D4E12AQE8w9lsMI9c7A/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1739377720974?e=2147483647&v=beta&t=Un4xIHMnLQn1voUcA1Al7vX16g3ZMiby2RZ_nZSkijM)
 <sub><a href="https://media.licdn.com/dms/image/v2/D4E12AQE8w9lsMI9c7A/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1739377720974?e=2147483647&v=beta&t=Un4xIHMnLQn1voUcA1Al7vX16g3ZMiby2RZ_nZSkijM">Source Image</a></sub>
 
 ඊටත් එහාට ගියහම Image Segmentation තියෙනවා. නිකන් හතරැස් කොටුවක් අඳින්නේ නැතුව, වස්තුවේ හරිම හැඩය pixel මට්ටමින්ම කපලා වෙන් කරගන්න එක තමයි මෙතනදි වෙන්නේ (Photoshop වල Background Removal හරි, [Meta එකේ Segment Anything Model (SAM)](https://segment-anything.com/) වගේ tools වලින් එක click එකෙන් ඕනම දෙයක් කපලා ගන්න එක හරි වැඩ කරන්නේ මේකෙන්). ඊට අමතරව Facial Recognition වලදි මූණේ ඇස් අතර දුර, නහයේ හැඩය, හකු රේඛාව වගේ ජ්‍යාමිතික ලක්ෂණ මැනලා ඒ කෙනා කවුද කියලා හරියටම අඳුරගන්නවා.
+
+<span id="how-models-learn" class="block scroll-mt-24"></span>
 
 ## කම්පියුටර් එකක් මේවා ඉගෙනගන්නේ කොහොමද?
 

@@ -13,6 +13,15 @@ const blog = defineCollection({
     audio: z.string().default(''),
     audioLabel: z.string().default(''),
     audioAi: z.boolean().default(false),
+    toc: z
+      .array(
+        z.object({
+          id: z.string(),
+          label: z.string(),
+          depth: z.number().int().min(2).max(3).default(2),
+        })
+      )
+      .default([]),
     draft: z.boolean().default(false),
     notify: z.boolean().default(true),
   }),

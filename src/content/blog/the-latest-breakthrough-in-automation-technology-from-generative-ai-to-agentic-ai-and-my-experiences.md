@@ -8,11 +8,22 @@ aiDesc: "Exploring the next revolution in artificial intelligence: the shift fro
 audio: "/assets/audio/the-latest-breakthrough-in-automation-technology-from-generative-ai-to-agentic-ai-and-my-experiences.mp3"
 audioLabel: "Listen to this article"
 audioAi: true
+toc:
+  - id: "gen-vs-agentic"
+    label: "Generative AI vs. Agentic AI"
+  - id: "my-experiences"
+    label: "Gemini CLI සිට Antigravity දක්වා"
+  - id: "llm-and-mcp"
+    label: "LLM + MCP Servers"
+  - id: "local-models"
+    label: "Local Machine එකේ නොමිලේ run කරන විදිය"
 draft: false
 notify: true
 ---
 
 මෑතක ඉඳන් මගේ වැඩිපුරම අවධානය ගියේ Agentic AI පැත්තට. අපි එදිනෙදා පාවිච්චි කරන ChatGPT, Claude, Gemini වගේ සාමාන්‍ය chat tools එක්ක වැඩ කරද්දි එක තැනකදි හොඳටම දැනෙන සීමාවක් තියෙනවා — ඒවා කරන්නේ අපි දෙන prompt එකකට text උත්තරයක් දෙන එක විතරයි. හිතන්න ඔයා ලොකු code project එකක වැඩ කරනවා කියලා. Terminal එකේ error එකක් ආවොත් අපි ඒක copy කරලා browser එකේ තියෙන chat box එකට paste කරන්න ඕනේ, එතනින් එන fix එක ආයෙ copy කරලා IDE එකට දාලා run කරන්න ඕනේ, ඒකෙන් තව error එකක් ආවොත් ආයෙත් ඒකම කරන්න ඕනේ. පොඩි script එකකට මේක අවුලක් නැති වුණාට, files දහස් ගාණක් තියෙන project එකක මේ copy-paste වැඩේ කරද්දි වෙලාවත් නාස්ති වෙනවා, වැඩේත් එපා වෙනවා.
+
+<span id="gen-vs-agentic" class="block scroll-mt-24"></span>
 
 Agentic AI වෙනස් වෙන්නේ අන්න එතනින්. සාමාන්‍ය Generative AI වගේ අපි අහන හැම ප්‍රශ්නෙටම ප්‍රතිචාර දක්වන (reactive) විදිය වෙනුවට, අපි අවසාන ඉලක්කය (goal) දුන්නම ඒකට ඕන පියවර ටික තනියම plan කරලා, terminal, browser, file system, APIs පාවිච්චි කරලා, වැරදුණොත් තනියම ඒක දැකලා හදාගෙන ඉස්සරහට යන [Autonomous Agent කෙනෙක්](https://www.ibm.com/think/insights/ai-agents) විදියට තමයි මේක වැඩ කරන්නේ.
 
@@ -25,7 +36,11 @@ Agentic AI වෙනස් වෙන්නේ අන්න එතනින්. �
 
 ![123.png](/assets/blog-images/1780483044522-123.png)
 
+<span id="my-experiences" class="block scroll-mt-24"></span>
+
 අර copy-paste කරදරෙන් බේරෙන්න මම මුලින්ම try කළේ Gemini CLI සහ Claude Code CLI වගේ terminal එක ඇතුළෙම දුවන tools. සාමාන්‍ය වෙබ් අඩවියක් හදාගන්න, files edit කරගන්න ඒවා හොඳටම වැඩ කළා. හැබැයි ඇත්තම Agentic feel එක මට ආවේ Google එකේ Antigravity v1.19 සහ ඊට පස්සේ ආපු versions පාවිච්චි කරන්න ගත්තම. මම සාමාන්‍යයෙන් දවසක් අරන් කරන වැඩ ඊට වඩා 4–5 ගුණයක් ඉක්මනට ඉවර කරගන්න මේකෙන් පුළුවන් වුණා. වැඩක් බාර දුන්නම මැදදි 500 Server Error එකක් ආවත් agent නවතින්නේ නෑ — මුළු codebase එකම trace කරලා බලලා ඒ error එක තනියම fix කරනවා. මට වැඩියෙන්ම හිතට වැදුණු දේ තමයි web app එකක් හදද්දි agent තනියම code එක ලියලා, browser tool එකෙන් Chrome open කරලා ඒක live test කරන එක. UI එකේ අවුලක් තියෙනවා කිව්වොත් බ්‍රවුසර් එක ඇතුළේ virtual mouse, keyboard පාවිච්චි කරලා (Computer Use API වගේ) අදාළ තැන් click කරලා බලලා, layout එකේ තියෙන bug එක හොයාගෙන auto fix කරනවා. මෑතකදි ආපු Antigravity 2.0 විදි දෙකකට එනවා: එකක් coding නොදන්න කෙනෙක්ට වුණත් terminal එකක්වත් code එකක්වත් නොපෙනී තමන්ට ඕන දේ කිව්වම සම්පූර්ණ product එකම හදාගන්න පුළුවන් Fire-and-Forget mode එක, අනිත් එක developers ලට තමන් code කරන අතරෙම AI එකත් එක්ක එකට වැඩ කරන්න පුළුවන් Antigravity IDE (Human-in-the-Loop) එක.
+
+<span id="llm-and-mcp" class="block scroll-mt-24"></span>
 
 ## මේක ඇතුළේ වැඩ කරන්නේ කොහොමද? (LLM + MCP)
 
@@ -182,6 +197,8 @@ Agentic AI එකක් තේරුම් ගන්න ලේසිම වි�
 </script>
 ```
 ![34434.png](/assets/blog-images/1780483241595-34434.png)
+
+<span id="local-models" class="block scroll-mt-24"></span>
 
 ## සල්ලි නොගෙවා Local Machine එකේ run කරන විදිය
 
