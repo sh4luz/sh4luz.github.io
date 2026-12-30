@@ -91,9 +91,13 @@ Machine Learning වල ඉගෙනීමේ ආකාර කිහිපයක
 
 Machine Learning model එකක් train කරන ක්‍රියාවලිය dataset එකක් තෝරාගැනීමෙන් පටන් ගන්නවා. Data collection කරන විට source එක, representation එක, consent, labels, completeness සහ intended use ගැන හිතන්න වෙනවා; පසුව duplicate records, corrupted values, inconsistent formats සහ වැරදි labels පරීක්ෂා කර preprocessing කරනවා. Supervised task එකකදී feature කියන්නේ model එකට input ලෙස දෙන measurable property එකක්, label කියන්නේ model එක predict කරන්න ඉගෙනගන්න target එක. Image classification example එකක pixel values input විය හැකි අතර “cat” හෝ “dog” label එක target එක වෙනවා. Dataset එක training, validation සහ test subsets ලෙස බෙදන්නේ model එක ඉගෙනගැනීමට භාවිතා කළ data සහ එහි generalization ඇගයීමට භාවිතා කරන data වෙන් කරගැනීමටයි. Training set එකෙන් parameters ඉගෙනගන්නවා, validation set එකෙන් hyperparameters සහ model choices තෝරාගන්නවා, අවසානයේ test set එකෙන් අවසාන performance estimate එකක් ගන්නවා. Test set එක නැවත නැවත model tuning සඳහා භාවිතා කළොත් එයත් indirect training information එකක් බවට පත්වෙලා evaluation එක අවිශ්වාසදායක වෙන්න පුළුවන්.
 
-Model එකක් ගණිතමය function එකක් ලෙස සලකන්න පුළුවන්: $\hat{y} = f_{\theta}(x)$. මෙහි `x` යනු input, `f` යනු model architecture එකෙන් නිර්වචනය කරන function එක, `θ` යනු training අතරතුර ඉගෙනගන්න parameters සහ `ŷ` යනු predicted output එක. Model එකේ prediction එක target එකට කොච්චර වෙනස්ද කියලා මැනීමට Loss Function එකක් භාවිතා කරනවා. Regression task එකකට Mean Squared Error (MSE) වැනි loss එකක් යොදාගන්න පුළුවන්: $$
+Model එකක් ගණිතමය function එකක් ලෙස සලකන්න පුළුවන්: $\hat{y} = f_{\theta}(x)$. මෙහි `x` යනු input, `f` යනු model architecture එකෙන් නිර්වචනය කරන function එක, `θ` යනු training අතරතුර ඉගෙනගන්න parameters සහ `ŷ` යනු predicted output එක. Model එකේ prediction එක target එකට කොච්චර වෙනස්ද කියලා මැනීමට Loss Function එකක් භාවිතා කරනවා. Regression task එකකට Mean Squared Error (MSE) වැනි loss එකක් යොදාගන්න පුළුවන්:
+
+$$
 \operatorname{MSE} = \frac{1}{N}\sum_{i=1}^{N}(y_i-\hat{y}_i)^2
-$$. Classification task එකකට cross-entropy loss වැනි වෙනත් loss එකක් වඩාත් ගැළපෙන්න පුළුවන්. Loss එක අඩු කිරීම training objective එක වුණත් real-world success එක එයට පමණක් සීමා කරන්න බැහැ; fairness, latency, compute cost, safety සහ false positive/false negative වල වටිනාකමත් application එක අනුව වැදගත් වෙනවා.
+$$
+
+Classification task එකකට cross-entropy loss වැනි වෙනත් loss එකක් වඩාත් ගැළපෙන්න පුළුවන්. Loss එක අඩු කිරීම training objective එක වුණත් real-world success එක එයට පමණක් සීමා කරන්න බැහැ; fairness, latency, compute cost, safety සහ false positive/false negative වල වටිනාකමත් application එක අනුව වැදගත් වෙනවා.
 
 Gradient Descent කියන්නේ loss එක අඩු වන දිශාවට parameters ක්‍රමයෙන් update කරන optimization method එකක්. එහි සරල update rule එක $\theta \leftarrow \theta - \eta \nabla_{\theta} L$ ලෙස ලියන්න පුළුවන්. මෙහි `η` learning rate එකයි; `∇θL` කියන්නේ parameters වෙනස් කළාම loss එක කුමන දිශාවට හා කොච්චර වෙනස් වෙනවාද කියන gradient එක. Learning rate එක ඉතා වැඩි නම් optimization එක minimum එක වටා පැන පැන යන්න හෝ diverge වෙන්න පුළුවන්; ඉතා අඩු නම් training එක මන්දගාමී වෙන්න පුළුවන්. Full-batch gradient descent එක සියලු training examples එකවර භාවිතා කරන අතර stochastic හෝ mini-batch variants කුඩා batches භාවිතා කර update කරනවා. Learning rate, batch size, epochs, regularization strength සහ architecture depth වැනි තෝරාගන්නා අගයන් hyperparameters; weights සහ biases වැනි training data මත model එක ඉගෙනගන්න අගයන් parameters. මේ වෙනස තේරුම්ගත්තොත් “model එක ඉගෙනගත්තා” කියන ප්‍රකාශයේ ඇතුළත සිදුවන්නේ කුමක්ද කියලා පැහැදිලි කරගන්න පුළුවන්.
 
@@ -121,14 +125,13 @@ Generative AI ගැන තේරුම්ගන්න කලින් Transform
 
 *Transformer architecture එකේ encoder සහ decoder blocks, attention, feed-forward layers සහ positional encoding පෙන්වන diagram එකක්. කර්තෘ: Yuening Jia. [Wikimedia Commons file record](https://commons.wikimedia.org/wiki/File:The-Transformer-model-architecture.png), licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). මුල් architecture paper එක: [Vaswani et al., 2017 — Attention Is All You Need](https://arxiv.org/abs/1706.03762).* 
 
-Scaled dot-product attention එකේ සාමාන්‍ය ගණිතමය ආකෘතිය මෙහෙමයි: $$
-\operatorname{Attention}(Q,K,V)
-=
-\operatorname{softmax}
-\left(
-\frac{QK^\top}{\sqrt{d_k}}
-\right)V
-$$. මෙහි Query (Q), Key (K) සහ Value (V) vectors input representations වලින් learned linear projections හරහා හදනවා. Query එකක් සහ Keys අතර similarity scores ගණනය කර softmax හරහා weights බවට පත් කරනවා; පසුව ඒ weights භාවිතයෙන් Values එකතු කර context-aware representation එකක් ලබාගන්නවා. Multi-head attention එකේදී මේ ක්‍රියාවලිය parallel heads කිහිපයකින් සිදු කර වෙනස් representation subspaces වල සම්බන්ධතා ඉගෙනගන්න ඉඩ දෙනවා. Transformer block එකක attention වලට අමතරව position-wise feed-forward network, residual connections සහ layer normalization වැනි කොටස් තියෙනවා. Decoder-only language models වල causal mask එකෙන් model එකට අනාගත tokens බලන්න නොදී පෙර context එක මත ඊළඟ token එක predict කරන්න සීමා කරනවා; encoder-based models සහ encoder-decoder models වල attention arrangement එක task එක අනුව වෙනස් වෙනවා.
+Scaled dot-product attention එකේ සාමාන්‍ය ගණිතමය ආකෘතිය මෙහෙමයි:
+
+$$
+\operatorname{Attention}(Q,K,V) = \operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+$$
+
+මෙහි Query (Q), Key (K) සහ Value (V) vectors input representations වලින් learned linear projections හරහා හදනවා. Query එකක් සහ Keys අතර similarity scores ගණනය කර softmax හරහා weights බවට පත් කරනවා; පසුව ඒ weights භාවිතයෙන් Values එකතු කර context-aware representation එකක් ලබාගන්නවා. Multi-head attention එකේදී මේ ක්‍රියාවලිය parallel heads කිහිපයකින් සිදු කර වෙනස් representation subspaces වල සම්බන්ධතා ඉගෙනගන්න ඉඩ දෙනවා. Transformer block එකක attention වලට අමතරව position-wise feed-forward network, residual connections සහ layer normalization වැනි කොටස් තියෙනවා. Decoder-only language models වල causal mask එකෙන් model එකට අනාගත tokens බලන්න නොදී පෙර context එක මත ඊළඟ token එක predict කරන්න සීමා කරනවා; encoder-based models සහ encoder-decoder models වල attention arrangement එක task එක අනුව වෙනස් වෙනවා.
 
 Large Language Model (LLM) එකක් කියන්නේ සාමාන්‍යයෙන් විශාල text corpus මත train කළ, language patterns සහ token relationships ඉගෙනගත් neural model එකක්. GPT වර්ගයේ autoregressive model එකක් input token sequence එකකට පසුව ඊළඟ token එකේ probability distribution එකක් ගණනය කරනවා. උදාහරණයක් ලෙස prompt එක “The capital of France is” නම් model එක ඊළඟට “Paris” වැනි token එකකට වැඩි probability එකක් දෙන්න පුළුවන්; නමුත් context එක, training data සහ model parameters අනුව වෙනත් tokens වලටත් probability තිබෙනවා. එක token එක තෝරාගත් පසු එය context එකට එකතු කර ඊළඟ token එක නැවත predict කරනවා; මේ autoregressive generation loop එක output අවසන් වන තුරු හෝ generation limit එකට එන තුරු දිගටම යනවා. [OpenAI Tokenizer tool එක](https://developers.openai.com/api/docs/tokenizer) මඟින් text එක model එකට tokens ලෙස බෙදෙන ආකාරය බලන්න පුළුවන්; token එකක් සෑම විටම සම්පූර්ණ වචනයක් නොවන බව විශේෂයෙන් මතක තබාගන්න. Sinhala වගේ භාෂාවල tokenization එක English වලට වඩා වෙනස් විය හැකි නිසා එකම character ගණනක text එකට model එකෙන් model එකට token count වෙනස් වෙන්න පුළුවන්.
 
