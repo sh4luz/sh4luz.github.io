@@ -1,5 +1,5 @@
 ---
-title: "What is Artificial Intelligence (AI)? 
+title: "What is Artificial Intelligence (AI)?"
 description: "Artificial Intelligence කියන්නේ මොකක්ද, එය ක්‍රියා කරන්නේ කොහොමද, Machine Learning, Deep Learning, Neural Networks, Transformers සහ AI හි සැබෑ සීමාවන් මොනවාද කියලා මුල ඉදම් බලමු."
 date: "2026-12-30T14:00:00.000Z"
 coverImage: "https://upload.wikimedia.org/wikipedia/commons/6/64/Dall-e_3_%28jan_%2724%29_artificial_intelligence_icon.png"
