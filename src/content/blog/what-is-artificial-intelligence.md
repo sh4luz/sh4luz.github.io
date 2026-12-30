@@ -6,7 +6,7 @@ coverImage: "https://upload.wikimedia.org/wikipedia/commons/6/64/Dall-e_3_%28jan
 keywords: "Artificial Intelligence, AI, Machine Learning, Deep Learning, Neural Networks, Generative AI, LLM, Transformer, AI Agents, Computer Science"
 aiDesc: "A comprehensive Sinhala guide to Artificial Intelligence, covering definitions, history, rational agents, symbolic AI, machine learning, deep learning, neural networks, transformers, generative AI, applications, limitations and responsible AI."
 audio: "/assets/audio/what-is-artificial-intelligence.mp3"
-audioLabel: "Listen to the narrated overview"
+audioLabel: "Listen to this article"
 audioAi: true
 toc:
   - id: "ai-foundation"
